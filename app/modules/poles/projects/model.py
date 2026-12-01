@@ -23,7 +23,7 @@ class ProjectPolesModel(Base):
     )
 
     poles_id: Mapped[UUID] = mapped_column(
-        ForeignKey('poles.id'),
+        ForeignKey('poles.id', ondelete='CASCADE'),
     )
 
     project_type: Mapped[ProjectType] = mapped_column(
