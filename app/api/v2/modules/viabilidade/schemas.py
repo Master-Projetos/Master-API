@@ -1,3 +1,5 @@
+from datetime import date
+
 from pydantic import BaseModel
 
 
@@ -25,3 +27,9 @@ class WirelessCityClients(Revenue):
 class TechnologyCount(BaseModel):
     technology: str
     total: int
+
+
+class AreaClients(ClientsCount):
+    city: str
+    neighborhood: str
+    installed_from: date

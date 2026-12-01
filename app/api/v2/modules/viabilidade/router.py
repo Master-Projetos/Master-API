@@ -1,8 +1,10 @@
+from datetime import date
 from typing import List
 
 lazy from fastapi import APIRouter, Security
 
 lazy from app.api.v2.modules.viabilidade.schemas import (
+    AreaClients,
     CityClients,
     TechnologyCount,
     WirelessCityClients,
@@ -10,6 +12,7 @@ lazy from app.api.v2.modules.viabilidade.schemas import (
 lazy from app.core.security import require_scope
 lazy from app.modules.api_key.model import Scope
 lazy from app.modules.viabilidade.services import (
+    get_area_clients,
     get_clients_by_city,
     get_clients_by_city_name,
     get_technologies,
@@ -49,3 +52,8 @@ def read_wireless_clients_by_city_name(city: str):
 @viabilidade_router.get('/technologies', response_model=List[TechnologyCount])
 def read_technologies():
     return get_technologies()
+
+
+@viabilidade_router.get('/area', response_model=AreaClients)
+def read_area_clients(city: str, neighborhood: str, installed_from: date):
+    return get_area_clients(city, neighborhood, installed_from)
