@@ -4,7 +4,7 @@ lazy from fastapi import HTTPException
 lazy from sqlalchemy import select
 lazy from sqlalchemy.ext.asyncio import AsyncSession
 
-lazy from app.api.v2.modules.poles.carriers.schemas import (
+lazy from app.modules.poles.carriers.schemas import (
     CarriesValueCreate,
     CarriesValueUpdate,
 )

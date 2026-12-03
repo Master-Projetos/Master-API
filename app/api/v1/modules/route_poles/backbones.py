@@ -11,7 +11,7 @@ from app.core.limiter import limiter
 from app.core.security import SessionDep
 from app.modules.route_poles.analysis.kmz import KmzKind
 from app.modules.route_poles.analysis.pipeline import run_backbone
-from app.modules.route_poles.backbone_service import (
+from app.modules.route_poles.backbone_services import (
     BackboneRow,
     delete_backbone,
     get_backbone,

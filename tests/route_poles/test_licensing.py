@@ -11,8 +11,8 @@ import pytest
 
 from app.modules.route_poles import (
     analysis_service,
-    backbone_service,
-    licensed_service,
+    backbone_services,
+    licensed_services,
 )
 from app.modules.route_poles.analysis import pipeline
 from app.modules.route_poles.analysis.errors import AnalysisError, SourceError
@@ -329,11 +329,11 @@ async def test_a_new_licensing_replaces_the_cities_it_covers(
 ):
     in_a, in_b = (-44.89, -20.14, 'a'), (-44.87, -20.14, 'b')
     both = pipeline.run_licensed(sc.markers_kmz([in_a, in_b]), 'both.kmz')
-    await licensed_service.save_licensed(session, both)
+    await licensed_services.save_licensed(session, both)
     new_a = pipeline.run_licensed(sc.markers_kmz([in_a]), 'new_a.kmz')
-    await licensed_service.save_licensed(session, new_a)
+    await licensed_services.save_licensed(session, new_a)
 
-    sets = await licensed_service.list_licensed(session, 10, 0)
+    sets = await licensed_services.list_licensed(session, 10, 0)
 
     assert {
         s.code.split('_', 1)[1]: [c.ibge_code for c in s.cities] for s in sets
@@ -346,9 +346,9 @@ async def test_a_licensing_left_without_cities_is_removed(
     in_a = (-44.89, -20.14, 'a')
     for name in ('old.kmz', 'new.kmz'):
         data = pipeline.run_licensed(sc.markers_kmz([in_a]), name)
-        await licensed_service.save_licensed(session, data)
+        await licensed_services.save_licensed(session, data)
 
-    sets = await licensed_service.list_licensed(session, 10, 0)
+    sets = await licensed_services.list_licensed(session, 10, 0)
 
     assert [s.code.split('_', 1)[1] for s in sets] == ['new']
 
@@ -359,12 +359,12 @@ async def test_a_city_is_compared_with_its_latest_backbone_and_analysis(
     older = backbone_data.model_copy(
         update={'code': 'old_backbone', 'backbone_date': date(2020, 1, 1)}
     )
-    await backbone_service.save_backbone(session, older)
-    only_old = await licensed_service.latest_sources(session, ['3122306'])
+    await backbone_services.save_backbone(session, older)
+    only_old = await licensed_services.latest_sources(session, ['3122306'])
     assert [s.code for s in only_old['3122306']] == ['old_backbone']
 
     await analysis_service.save_analysis(session, analysis_data)
-    both = await licensed_service.latest_sources(
+    both = await licensed_services.latest_sources(
         session, ['3122306', '3132404', '9999999']
     )
 
@@ -385,14 +385,14 @@ async def test_every_backbone_and_only_the_latest_analysis_are_compared(
         data = backbone_data.model_copy(
             update={'code': name, 'backbone_date': day}
         )
-        await backbone_service.save_backbone(session, data)
+        await backbone_services.save_backbone(session, data)
     for name, day in (('a1', date(2019, 1, 1)), ('a2', date(2022, 1, 1))):
         data = analysis_data.model_copy(
             update={'code': name, 'analysis_date': day}
         )
         await analysis_service.save_analysis(session, data)
 
-    sources = await licensed_service.latest_sources(session, ['3122306'])
+    sources = await licensed_services.latest_sources(session, ['3122306'])
 
     assert [(s.kind, s.code) for s in sources['3122306']] == [
         ('analysis', 'a2'),
@@ -402,7 +402,7 @@ async def test_every_backbone_and_only_the_latest_analysis_are_compared(
 
 
 def used_source(row_id, radius_m=25.0):
-    return licensed_service.UsedSource(
+    return licensed_services.UsedSource(
         'analysis', 'x', date.today(), datetime.now(), row_id, radius_m
     )
 
@@ -412,17 +412,17 @@ def test_merge_used_joins_the_poles_of_the_sources_once():
 
     first, second = uuid4(), uuid4()
     files = {
-        first: licensed_service.UsedFiles(
+        first: licensed_services.UsedFiles(
             all_poles_kmz('a', [pole(0), pole(1)]), None
         ),
         # pole(1) is in both, and pole(2) only in the second
-        second: licensed_service.UsedFiles(
+        second: licensed_services.UsedFiles(
             all_poles_kmz('b', [pole(1), pole(2)]),
             encode_cable_lines([Cable('f', 'FO-12', 'FO-12', CABLE)]),
         ),
     }
 
-    used, cables = licensed_service.merge_used(
+    used, cables = licensed_services.merge_used(
         [source(first), source(second)], files
     )
 
@@ -433,14 +433,14 @@ def test_merge_used_joins_the_poles_of_the_sources_once():
 def test_a_licensed_marker_is_in_use_with_a_cable_beyond_a_narrow_radius():
     row_id = uuid4()
     files = {
-        row_id: licensed_service.UsedFiles(
+        row_id: licensed_services.UsedFiles(
             all_poles_kmz('a', [pole(0)]),
             encode_cable_lines([Cable('f', 'FO-12', 'FO-12', CABLE)]),
         )
     }
 
-    narrow = licensed_service.merge_used([used_source(row_id, 12.0)], files)
-    wide = licensed_service.merge_used([used_source(row_id, 40.0)], files)
+    narrow = licensed_services.merge_used([used_source(row_id, 12.0)], files)
+    wide = licensed_services.merge_used([used_source(row_id, 40.0)], files)
 
     assert narrow[1] == [(CABLE, LICENSED_CABLE_M)]
     assert wide[1] == [(CABLE, 40.0)]
@@ -449,16 +449,16 @@ def test_a_licensed_marker_is_in_use_with_a_cable_beyond_a_narrow_radius():
 async def test_the_cables_are_stored_and_used_to_compare(
     session, backbone_data
 ):
-    await backbone_service.save_backbone(session, backbone_data)
-    sources = await licensed_service.latest_sources(session, ['3122306'])
-    files = await licensed_service.used_files(session, sources)
+    await backbone_services.save_backbone(session, backbone_data)
+    sources = await licensed_services.latest_sources(session, ['3122306'])
+    files = await licensed_services.used_files(session, sources)
 
     (source,) = sources['3122306']
     assert source.radius_m == backbone_data.radius_m
     assert decode_cable_lines(files[source.row_id].cable_lines)
     # A marker on the main cable, away from every pole in use
     on_the_cable = [(-44.8851, sc.LAT - 0.00002, 'on the cable')]
-    result = licensed_service.compare_sources(
+    result = licensed_services.compare_sources(
         SimpleNamespace(
             cities=[
                 SimpleNamespace(

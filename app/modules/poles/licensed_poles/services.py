@@ -5,7 +5,7 @@ lazy from sqlalchemy import select
 lazy from sqlalchemy.exc import IntegrityError
 lazy from sqlalchemy.ext.asyncio import AsyncSession
 
-lazy from app.api.v2.modules.poles.licensed_poles.schemas import (
+lazy from app.modules.poles.licensed_poles.schemas import (
     LicensedPolesCreate,
     LicensedPolesUpdate,
 )

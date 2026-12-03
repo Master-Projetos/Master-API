@@ -8,7 +8,7 @@ from app.core.limiter import limiter
 from app.core.security import SessionDep
 from app.modules.route_poles.analysis.licensing import comparison_kmz
 from app.modules.route_poles.analysis.pipeline import run_licensed
-from app.modules.route_poles.licensed_service import (
+from app.modules.route_poles.licensed_services import (
     compare_licensed,
     delete_licensed,
     get_licensed,

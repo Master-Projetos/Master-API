@@ -10,8 +10,11 @@ from app.core.database import Base
 
 class Scope(StrEnum):
     STOCK_READ = 'stock:read'
+    STOCK_WRITE = 'stock:write'
     B2B_READ = 'b2b:read'
+    B2B_WRITE = 'b2b:write'
     GEOGRID_READ = 'geogrid:read'
+    GEOGRID_WRITE = 'geogrid:write'
     SWAP_READ = 'swap:read'
     POLES_READ = 'poles:read'
     ROUTE_POLES_READ = 'route_poles:read'

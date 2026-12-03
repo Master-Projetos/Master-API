@@ -3,7 +3,7 @@ lazy from uuid import UUID
 
 lazy from fastapi import APIRouter, Security
 
-lazy from app.api.v2.modules.poles.licensed_poles.schemas import (
+lazy from app.modules.poles.licensed_poles.schemas import (
     LicensedPolesCreate,
     LicensedPolesGet,
     LicensedPolesUpdate,
@@ -23,20 +23,20 @@ licensed_poles_router = APIRouter(
 )
 
 
-@licensed_poles_router.get('/poles', response_model=List[LicensedPolesGet])
+@licensed_poles_router.get('', response_model=List[LicensedPolesGet])
 async def read_all_licensed_poles(session: SessionDep):
     return await get_licensed_poles(session)
 
 
 @licensed_poles_router.get(
-    '/poles/{licensed_pole_id}', response_model=LicensedPolesGet
+    '/{licensed_pole_id}', response_model=LicensedPolesGet
 )
 async def get_licensed_pole(licensed_pole_id: UUID, session: SessionDep):
     return await get_licensed_poles_by_id(session, licensed_pole_id)
 
 
 @licensed_poles_router.post(
-    '/poles',
+    '',
     response_model=LicensedPolesGet,
     status_code=201,
     dependencies=[Security(require_scope(Scope.ROUTE_POLES_WRITE))],
@@ -49,7 +49,7 @@ async def create_licensed_pole(
 
 
 @licensed_poles_router.patch(
-    '/poles/{licensed_pole_id}',
+    '/{licensed_pole_id}',
     response_model=LicensedPolesGet,
     dependencies=[Security(require_scope(Scope.ROUTE_POLES_WRITE))],
 )
@@ -62,7 +62,7 @@ async def update_licensed_pole(
 
 
 @licensed_poles_router.delete(
-    '/poles/{licensed_pole_id}',
+    '/{licensed_pole_id}',
     status_code=204,
     dependencies=[Security(require_scope(Scope.ROUTE_POLES_WRITE))],
 )

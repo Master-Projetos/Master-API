@@ -11,21 +11,16 @@ class Settings(BaseSettings):
 
     API_VERSION: str = '0.8.3'
     DEBUG: bool
+    CORS_ORIGINS: list[str] = ['http://localhost']
+
     SECRET_KEY: str
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
     SESSION_TTL_MINUTES: int = 20
 
-    GEOGRID_USER: str
-    GEOGRID_PASSWORD: str
-
     DATABASE_URL: str
 
-    B2B_SHEET_URL: str
-    STOCK_SHEET_URL: str
     SWAP_V5_SHEET_URL: str
-    STOCK_V6_SHEET_URL: str
-    POLES_V7_SHEET_URL: str
     VIABILIDADE_SHEET_URL: str
     ATENDENTES_SHEET_URL: str = ''
 

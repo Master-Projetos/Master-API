@@ -3,7 +3,7 @@ lazy from datetime import datetime
 
 lazy from pydantic import BaseModel, ConfigDict, Field
 
-from app.api.v2.modules.poles.licensed_poles.schemas import LicensedPolesGet
+from app.modules.poles.licensed_poles.schemas import LicensedPolesGet
 from app.modules.poles.projects.model import ProjectType
 
 

@@ -3,14 +3,13 @@ from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Query, Request, Security
 
+from app.modules.swap.schemas import SwapList
 from app.core.constants import SWAP_SECTIONS
 from app.core.limiter import limiter
 from app.core.security import require_scope
 from app.modules.api_key.model import Scope
 from app.modules.swap.common import to_records
-lazy from app.modules.swap.service_v5 import load_sections
-
-from app.api.v1.modules.swap.schemas import SwapList
+lazy from app.modules.swap.services_v5 import load_sections
 
 logger = logging.getLogger(__name__)
 

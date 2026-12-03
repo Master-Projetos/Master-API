@@ -10,7 +10,7 @@ lazy from app.modules.poles.projects.schemas import (
     ProjectPolesResponse,
     ProjectPolesUpdate,
 )
-lazy from app.modules.poles.projects.service import (
+lazy from app.modules.poles.projects.services import (
     create_project,
     delete_project,
     fetch_poles_projects,
@@ -22,13 +22,13 @@ projects_router = APIRouter(
 )
 
 
-@projects_router.get('/projects', response_model=List[ProjectPolesResponse])
+@projects_router.get('', response_model=List[ProjectPolesResponse])
 async def read_all_projects(session: SessionDep):
     return await fetch_poles_projects(session)
 
 
 @projects_router.post(
-    '/projects',
+    '',
     response_model=ProjectPolesResponse,
     status_code=201,
     dependencies=[Security(require_scope(Scope.ROUTE_POLES_WRITE))],
@@ -41,7 +41,7 @@ async def create_poles_project(
 
 
 @projects_router.patch(
-    '/projects/{project_id}',
+    '/{project_id}',
     response_model=ProjectPolesResponse,
     dependencies=[Security(require_scope(Scope.ROUTE_POLES_WRITE))],
 )
@@ -54,7 +54,7 @@ async def update_poles_project(
 
 
 @projects_router.delete(
-    '/projects/{project_id}',
+    '/{project_id}',
     status_code=204,
     dependencies=[Security(require_scope(Scope.ROUTE_POLES_WRITE))],
 )

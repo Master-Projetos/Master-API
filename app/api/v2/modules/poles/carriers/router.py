@@ -3,7 +3,7 @@ lazy from uuid import UUID
 
 lazy from fastapi import APIRouter, Security
 
-lazy from app.api.v2.modules.poles.carriers.schemas import (
+lazy from app.modules.poles.carriers.schemas import (
     CarriesValueCreate,
     CarriesValueGet,
     CarriesValueUpdate,
@@ -23,20 +23,18 @@ carriers_router = APIRouter(
 )
 
 
-@carriers_router.get('/carriers', response_model=List[CarriesValueGet])
+@carriers_router.get('', response_model=List[CarriesValueGet])
 async def read_all_electric_carriers(session: SessionDep):
     return await get_all_electric_carrier(session)
 
 
-@carriers_router.get(
-    '/carriers/{carrier_id}', response_model=CarriesValueCreate
-)
+@carriers_router.get('/{carrier_id}', response_model=CarriesValueCreate)
 async def get_licensed_carrier_by_id(carrier_id: UUID, session: SessionDep):
     return await get_electric_carrier_by_id(session, carrier_id)
 
 
 @carriers_router.post(
-    '/carriers',
+    '',
     response_model=CarriesValueGet,
     status_code=201,
     dependencies=[Security(require_scope(Scope.ROUTE_POLES_WRITE))],
@@ -49,7 +47,7 @@ async def create_electric_carrier(
 
 
 @carriers_router.patch(
-    '/carriers/{carrier_id}',
+    '/{carrier_id}',
     response_model=CarriesValueGet,
     dependencies=[Security(require_scope(Scope.ROUTE_POLES_WRITE))],
 )
@@ -62,7 +60,7 @@ async def update_electric_carrier(
 
 
 @carriers_router.delete(
-    '/carriers/{carrier_id}',
+    '/{carrier_id}',
     status_code=204,
     dependencies=[Security(require_scope(Scope.ROUTE_POLES_WRITE))],
 )

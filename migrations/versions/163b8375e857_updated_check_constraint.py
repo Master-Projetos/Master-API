@@ -5,6 +5,7 @@ Revises: 59571342eda2
 Create Date: 2026-11-30 09:10:38.015403
 
 """
+
 from typing import Sequence, Union
 
 from alembic import op
@@ -19,14 +20,18 @@ depends_on: Union[str, Sequence[str], None] = None
 
 
 def upgrade() -> None:
-    op.drop_constraint('ck_licensed_poles_are_positive', 'poles', type_='check')
+    op.drop_constraint(
+        'ck_licensed_poles_are_positive', 'poles', type_='check'
+    )
     op.create_check_constraint(
         'ck_licensed_poles_are_positive', 'poles', 'licensed_poles >= 0'
     )
 
 
 def downgrade() -> None:
-    op.drop_constraint('ck_licensed_poles_are_positive', 'poles', type_='check')
+    op.drop_constraint(
+        'ck_licensed_poles_are_positive', 'poles', type_='check'
+    )
     op.create_check_constraint(
         'ck_licensed_poles_are_positive', 'poles', 'licensed_poles > 0'
     )
