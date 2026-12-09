@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     )
 
     API_VERSION: str = '0.8.3'
+    API_BASE_URL: str = 'http://127.0.0.1:8000'
     DEBUG: bool
     CORS_ORIGINS: list[str] = ['http://localhost']
 
@@ -27,6 +28,12 @@ class Settings(BaseSettings):
 
     GEOGRID_REPORTS_API_URL: str
     GEOGRID_API_KEY: str
+    
+    SMTP_HOST: str
+    SMTP_PORT: int = 587
+    SMTP_USER: str
+    SMTP_PASSWORD: str
+    EMAIL_FROM: str
 
 
 @lru_cache
