@@ -4,7 +4,7 @@ from getpass import getpass
 from sqlalchemy import or_, select
 
 from app.core.database import async_session, engine
-from app.core.security import get_password_hash
+from app.core.auth import get_password_hash
 from app.modules.user.model import User, UserRole
 
 

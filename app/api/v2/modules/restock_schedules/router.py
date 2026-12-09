@@ -8,7 +8,8 @@ lazy from app.modules.restock_schedules.schemas import (
     RestockGet,
     RestockUpdate,
 )
-lazy from app.core.security import SessionDep, require_scope
+lazy from app.core.database import SessionDep
+lazy from app.core.api_key import require_scope
 lazy from app.modules.api_key.model import Scope
 lazy from app.modules.restock_schedules.services import (
     create_restock_service,

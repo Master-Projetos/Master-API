@@ -5,6 +5,9 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field
 from app.modules.user.model import UserRole
 
 
+class EmailChangeRequest(BaseModel):
+    new_email: EmailStr
+
 class UserCreate(BaseModel):
     model_config = ConfigDict(
         json_schema_extra={
@@ -26,32 +29,27 @@ class UserCreate(BaseModel):
 
 
 class UserUpdate(BaseModel):
-    # Every field is optional: delete the ones that should not change
     model_config = ConfigDict(
         json_schema_extra={
             'examples': [
                 {
                     'username': 'joao.silva',
-                    'email': 'joao.silva@empresa.com',
                     'password': 'troque-esta-senha',
                 }
             ]
-        }
+        }, extra='forbid'
     )
 
     username: str | None = Field(default=None, min_length=3, max_length=50)
-    email: EmailStr | None = None
     password: str | None = Field(default=None, min_length=8, max_length=128)
 
 
 class AdminUserUpdate(UserUpdate):
-    # Overrides the inherited example to also show the admin-only fields
     model_config = ConfigDict(
         json_schema_extra={
             'examples': [
                 {
                     'username': 'joao.silva',
-                    'email': 'joao.silva@empresa.com',
                     'password': 'troque-esta-senha',
                     'role': UserRole.USER.value,
                     'is_active': True,

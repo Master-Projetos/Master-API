@@ -15,7 +15,7 @@ async def rate_limit_handler(request: Request, exc: Exception) -> JSONResponse:
     return JSONResponse(
         status_code=429,
         content={'detail': 'Too Many Requests. Try again later.'},
-        headers={'Retry-After': '5'},
+        headers={'Retry-After': '10'},
     )
 
 

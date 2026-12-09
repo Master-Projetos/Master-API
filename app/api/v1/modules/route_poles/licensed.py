@@ -5,7 +5,7 @@ from fastapi import APIRouter, HTTPException, Path, Query, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.limiter import limiter
-from app.core.security import SessionDep
+from app.core.database import SessionDep
 from app.modules.route_poles.analysis.licensing import comparison_kmz
 from app.modules.route_poles.analysis.pipeline import run_licensed
 from app.modules.route_poles.licensed_services import (

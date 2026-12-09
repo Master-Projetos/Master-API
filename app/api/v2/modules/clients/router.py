@@ -9,7 +9,7 @@ lazy from app.modules.clients.schemas import (
     TechnologyCount,
     WirelessCityClients,
 )
-lazy from app.core.security import require_scope
+lazy from app.core.api_key import require_scope
 lazy from app.modules.api_key.model import Scope
 lazy from app.modules.clients.services import (
     get_area_clients,

@@ -4,7 +4,9 @@ from uuid import UUID
 lazy from fastapi import APIRouter, HTTPException, Security
 
 from app.modules.b2b.schemas import B2bCreate, B2bUpdate
-from app.core.security import SessionDep, require_scope, Scope
+from app.core.database import SessionDep
+from app.core.api_key import require_scope
+from app.modules.api_key.model import Scope
 from app.modules.b2b import services
 
 b2b_router = APIRouter(dependencies=[Security(require_scope(Scope.B2B_READ))])

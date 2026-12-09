@@ -1,6 +1,8 @@
 import logging
 from datetime import datetime
 from collections.abc import AsyncGenerator
+from typing import Annotated
+from fastapi import Depends
 from sqlalchemy import func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy.ext.asyncio import (
@@ -27,6 +29,9 @@ async_session = async_sessionmaker(engine, expire_on_commit=False)
 async def get_session() -> AsyncGenerator[AsyncSession, None]:
     async with async_session() as session:
         yield session
+
+
+SessionDep = Annotated[AsyncSession, Depends(get_session)]
 
 
 class Base(DeclarativeBase):

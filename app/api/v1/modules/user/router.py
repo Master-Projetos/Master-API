@@ -3,7 +3,8 @@ from uuid import UUID
 
 from fastapi import APIRouter, HTTPException
 
-from app.core.security import CurrentAdmin, CurrentUser, SessionDep
+from app.core.database import SessionDep
+from app.core.auth import CurrentAdmin, CurrentUser
 from app.api.v1.modules.user.schemas import (
     AdminUserUpdate,
     UserCreate,

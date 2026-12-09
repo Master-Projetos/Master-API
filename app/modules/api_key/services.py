@@ -4,7 +4,7 @@ from uuid import UUID
 from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.security import generate_api_key, hash_api_key
+from app.core.api_key import generate_api_key, hash_api_key
 from app.modules.api_key.model import ApiKey, Scope
 
 MAX_ACTIVE_KEYS_PER_USER = 10

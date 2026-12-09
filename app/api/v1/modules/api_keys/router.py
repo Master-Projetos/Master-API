@@ -8,7 +8,8 @@ from app.api.v1.modules.api_keys.schemas import (
     ApiKeyCreated,
     ApiKeyPublic,
 )
-from app.core.security import CurrentAdmin, CurrentUser, SessionDep
+from app.core.database import SessionDep
+from app.core.auth import CurrentAdmin, CurrentUser
 from app.modules.api_key.services import (
     create_api_key_service,
     list_api_keys_service,

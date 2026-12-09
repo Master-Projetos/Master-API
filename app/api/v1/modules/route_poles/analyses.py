@@ -5,7 +5,7 @@ from uuid import UUID
 from fastapi import APIRouter, HTTPException, Path, Request, Response
 
 from app.core.limiter import limiter
-from app.core.security import SessionDep
+from app.core.database import SessionDep
 from app.modules.route_poles.analysis.kmz import KmzKind
 from app.modules.route_poles.analysis.pipeline import run_analysis
 from app.modules.route_poles.analysis_service import (

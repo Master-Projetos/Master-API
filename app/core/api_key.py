@@ -5,31 +5,20 @@ import secrets
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from http import HTTPStatus
-from typing import Annotated
 from uuid import UUID
 
-import jwt
 from cachetools import TTLCache
 from fastapi import Depends, HTTPException, Request, Security
-from fastapi.security import APIKeyHeader, APIKeyQuery, OAuth2PasswordBearer
-from pwdlib import PasswordHash
+from fastapi.security import APIKeyHeader, APIKeyQuery
 from sqlalchemy import or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_session
-from app.core.settings import get_settings
 from app.modules.api_key.model import ApiKey, Scope
-from app.modules.user.model import User, UserRole
+from app.modules.user.model import User
 
-oauth2_scheme = OAuth2PasswordBearer('api/v1/auth/token')
 api_key_header = APIKeyHeader(name='X-API-Key', auto_error=False)
-# Only for routes opted in with require_scope(..., allow_query=True), for
-# clients that can't send headers (Google Sheets IMPORTDATA)
 api_key_query = APIKeyQuery(name='key', auto_error=False)
-password_hasher = PasswordHash.recommended()
-
-settings = get_settings()
-DUMMY_PASSWORD_HASH = password_hasher.hash('dummy_password')
 
 logger = logging.getLogger(__name__)
 
@@ -42,77 +31,6 @@ API_KEY_CACHE_TTL_SECONDS = 60
 # Revoking removes the entry right away (revoke_api_key_service); deactivating
 # the user takes up to API_KEY_CACHE_TTL_SECONDS to apply.
 api_key_cache = TTLCache(maxsize=1000, ttl=API_KEY_CACHE_TTL_SECONDS)
-
-
-def get_password_hash(plain_password: str) -> str:
-    return password_hasher.hash(plain_password)
-
-
-def verify_password(plain_password: str, hashed_password: str) -> bool:
-    return password_hasher.verify(plain_password, hashed_password)
-
-
-async def authenticate_user_service(
-    session: AsyncSession, email: str, password: str
-):
-    user = await session.scalar(
-        select(User).where(User.email == email.lower().strip())
-    )
-
-    if not user:
-        verify_password(password, DUMMY_PASSWORD_HASH)
-        return None
-
-    if not verify_password(password, user.hashed_password):
-        return None
-
-    return user
-
-
-def create_access_token(user_id: UUID) -> str:
-    now = datetime.now(tz=timezone.utc)
-    token_payload = {
-        'sub': str(user_id),
-        'iat': now,
-        'exp': now + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES),
-    }
-    return jwt.encode(token_payload, settings.SECRET_KEY, algorithm='HS256')
-
-
-async def get_current_user(
-    session: AsyncSession = Depends(get_session),
-    token: str = Depends(oauth2_scheme),
-) -> User:
-    invalid_token_exception = HTTPException(
-        status_code=HTTPStatus.UNAUTHORIZED,
-        detail='Could not validate credentials',
-        headers={'WWW-Authenticate': 'Bearer'},
-    )
-    try:
-        decoded_token = jwt.decode(
-            token, settings.SECRET_KEY, algorithms=['HS256']
-        )
-        user_id = UUID(decoded_token['sub'])
-    except jwt.InvalidTokenError, KeyError, ValueError:
-        raise invalid_token_exception from None
-
-    user = await session.scalar(select(User).where(User.id == user_id))
-    if not user or not user.is_active:
-        raise invalid_token_exception
-
-    return user
-
-
-async def get_current_admin(
-    current_user: User = Depends(get_current_user),
-) -> User:
-    if current_user.role != UserRole.ADMIN:
-        raise HTTPException(
-            status_code=HTTPStatus.FORBIDDEN,
-            detail="You don't have permission to access this resource. ",
-        )
-
-    return current_user
 
 
 def generate_api_key() -> tuple[str, str]:
@@ -274,8 +192,3 @@ def require_scope(scope: Scope, allow_query: bool = False):
         return principal
 
     return dependency
-
-
-SessionDep = Annotated[AsyncSession, Depends(get_session)]
-CurrentUser = Annotated[User, Depends(get_current_user)]
-CurrentAdmin = Annotated[User, Depends(get_current_admin)]

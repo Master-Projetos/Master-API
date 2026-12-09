@@ -3,7 +3,8 @@ lazy from uuid import UUID
 
 lazy from fastapi import APIRouter, Security
 
-lazy from app.core.security import SessionDep, require_scope
+lazy from app.core.database import SessionDep
+lazy from app.core.api_key import require_scope
 lazy from app.modules.api_key.model import Scope
 lazy from app.modules.poles.projects.schemas import (
     ProjectPolesCreate,

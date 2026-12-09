@@ -8,7 +8,7 @@ from fastapi import APIRouter, HTTPException, Path, Query, Request
 
 from app.core.database import async_session
 from app.core.limiter import limiter
-from app.core.security import SessionDep
+from app.core.database import SessionDep
 from app.modules.route_poles.analysis.kmz import KmzKind
 from app.modules.route_poles.analysis.pipeline import run_backbone
 from app.modules.route_poles.backbone_services import (

@@ -8,7 +8,8 @@ lazy from app.modules.poles.licensed_poles.schemas import (
     LicensedPolesGet,
     LicensedPolesUpdate,
 )
-lazy from app.core.security import SessionDep, require_scope
+lazy from app.core.database import SessionDep
+lazy from app.core.api_key import require_scope
 lazy from app.modules.api_key.model import Scope
 lazy from app.modules.poles.licensed_poles.services import (
     create_licensed_poles_service,

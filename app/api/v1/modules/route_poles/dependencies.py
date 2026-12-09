@@ -13,7 +13,7 @@ from pydantic import BaseModel, ValidationError
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.security import require_scope
+from app.core.api_key import require_scope
 from app.modules.api_key.model import Scope
 from app.modules.route_poles.analysis.errors import AnalysisError, SourceError
 from app.modules.route_poles.constants import (

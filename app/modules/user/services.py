@@ -4,7 +4,7 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.security import get_password_hash
+from app.core.auth import get_password_hash
 from app.modules.user.model import User, UserRole
 from app.api.v1.modules.user.schemas import (
     AdminUserUpdate,

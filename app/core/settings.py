@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     SESSION_TTL_MINUTES: int = 20
 
     DATABASE_URL: str
+    REDIS_URL: str = 'redis://localhost:6379'
 
     SWAP_V5_SHEET_URL: str
     VIABILIDADE_SHEET_URL: str
