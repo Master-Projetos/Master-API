@@ -31,3 +31,5 @@ class User(Base):
     is_active: Mapped[bool] = mapped_column(
         default=True, server_default=true()
     )
+
+    token_version: Mapped[int] = mapped_column(default=0, server_default='0')

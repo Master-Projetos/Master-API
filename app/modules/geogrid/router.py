@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from app.api.v2.modules.geogrid.viability_report.router import viability_router
+from app.modules.geogrid.viability_report.router import viability_router
 
 geogrid_router = APIRouter()
 

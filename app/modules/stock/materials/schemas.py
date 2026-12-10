@@ -12,6 +12,7 @@ class MaterialBase(BaseModel):
     category: Category | None = None
     minimum_quantity: int = Field(default=0, ge=0)
 
+
 class MaterialCreate(MaterialBase):
     pass
 

@@ -1,16 +1,16 @@
 lazy from fastapi import APIRouter
 
-lazy from app.api.v2.modules.b2b.router import b2b_router
-lazy from app.api.v2.modules.clients.router import clients_router
-lazy from app.api.v2.modules.geogrid.router import geogrid_router
-lazy from app.api.v2.modules.stock.materials.router import materials_router
-lazy from app.api.v2.modules.poles.carriers.router import carriers_router
-lazy from app.api.v2.modules.poles.licensed_poles.router import (
+lazy from app.modules.b2b.router import b2b_router
+lazy from app.modules.clients.router import clients_router
+lazy from app.modules.geogrid.router import geogrid_router
+lazy from app.modules.stock.materials.router import materials_router
+lazy from app.modules.poles.carriers.router import carriers_router
+lazy from app.modules.poles.licensed_poles.router import (
     licensed_poles_router,
 )
-lazy from app.api.v2.modules.poles.projects.router import projects_router
-lazy from app.api.v2.modules.restock_schedules.router import restock_router
-lazy from app.api.v2.modules.stock.router import stock_router
+lazy from app.modules.poles.projects.router import projects_router
+lazy from app.modules.restock_schedules.router import restock_router
+lazy from app.modules.stock.router import stock_router
 
 v2_router = APIRouter()
 

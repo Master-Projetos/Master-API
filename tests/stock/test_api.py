@@ -4,8 +4,8 @@ import httpx
 import pytest
 from fastapi import FastAPI
 
-from app.api.v2.modules.stock import router as stock_module
-from app.api.v2.modules.stock.materials import router as materials_module
+from app.modules.stock import router as stock_module
+from app.modules.stock.materials import router as materials_module
 from app.core.database import get_session
 
 pytestmark = pytest.mark.anyio

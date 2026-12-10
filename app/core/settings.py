@@ -28,7 +28,7 @@ class Settings(BaseSettings):
 
     GEOGRID_REPORTS_API_URL: str
     GEOGRID_API_KEY: str
-    
+
     SMTP_HOST: str
     SMTP_PORT: int = 587
     SMTP_USER: str

@@ -3,7 +3,7 @@ from fastapi import APIRouter, Request
 
 from app.core.limiter import limiter
 
-from app.api.v1.modules.system.schemas import Root
+from app.modules.system.schemas import Root
 
 router = APIRouter()
 

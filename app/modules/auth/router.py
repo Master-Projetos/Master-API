@@ -78,6 +78,6 @@ async def login_for_access_token(
 
     await redis_client.delete(failures_key)
 
-    access_token = create_access_token(user.id)
+    access_token = create_access_token(user.id, user.token_version)
 
     return {'access_token': access_token, 'token_type': 'bearer'}

@@ -3,7 +3,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, HTTPException, Response
 
-from app.api.v1.modules.api_keys.schemas import (
+from app.modules.api_key.schemas import (
     ApiKeyCreate,
     ApiKeyCreated,
     ApiKeyPublic,

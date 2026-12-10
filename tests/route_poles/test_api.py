@@ -6,8 +6,8 @@ import pytest
 from fastapi import FastAPI
 from sqlalchemy.exc import IntegrityError
 
-from app.api.v1.modules.route_poles import backbones, dependencies
-from app.api.v1.modules.route_poles.router import router as route_poles_router
+from app.modules.route_poles import backbones, dependencies
+from app.modules.route_poles.router import router as route_poles_router
 from app.core.database import get_session
 from app.core.limiter import limiter
 from app.modules.route_poles.analysis import city as city_module

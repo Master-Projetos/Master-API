@@ -57,10 +57,11 @@ async def authenticate_user_service(
     return user
 
 
-def create_access_token(user_id: UUID) -> str:
+def create_access_token(user_id: UUID, token_version: int) -> str:
     current_time = datetime.now(tz=timezone.utc)
     token_payload = {
         'sub': str(user_id),
+        'token_version': token_version,
         'iat': current_time,
         'exp': current_time
         + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES),
@@ -86,7 +87,11 @@ async def get_current_user(
         raise credentials_exception from None
 
     user = await session.scalar(select(User).where(User.id == user_id))
-    if not user or not user.is_active:
+    if (
+        not user
+        or not user.is_active
+        or token_payload.get('token_version') != user.token_version
+    ):
         raise credentials_exception
 
     return user

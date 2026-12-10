@@ -4,7 +4,7 @@ from uuid import UUID
 from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.api_key import generate_api_key, hash_api_key
+from app.core.api_key import forget_api_key, generate_api_key, hash_api_key
 from app.modules.api_key.model import ApiKey, Scope
 
 MAX_ACTIVE_KEYS_PER_USER = 10
@@ -78,4 +78,5 @@ async def revoke_api_key_service(
 
     api_key.revoked_at = datetime.now(tz=timezone.utc)
     await session.commit()
+    await forget_api_key(api_key.key_hash)
     return True

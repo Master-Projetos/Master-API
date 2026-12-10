@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-lazy from app.api.v1.modules.route_poles import (
+lazy from app.modules.route_poles import (
     analyses,
     backbones,
     cities,

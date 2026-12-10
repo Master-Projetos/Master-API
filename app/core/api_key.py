@@ -1,152 +1,87 @@
 import hashlib
 import hmac
-import logging
+import json
 import secrets
-from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from http import HTTPStatus
+from typing import NamedTuple
 from uuid import UUID
 
-from cachetools import TTLCache
 from fastapi import Depends, HTTPException, Request, Security
 from fastapi.security import APIKeyHeader, APIKeyQuery
 from sqlalchemy import or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_session
+from app.core.redis import redis_client
 from app.modules.api_key.model import ApiKey, Scope
 from app.modules.user.model import User
 
 api_key_header = APIKeyHeader(name='X-API-Key', auto_error=False)
 api_key_query = APIKeyQuery(name='key', auto_error=False)
 
-logger = logging.getLogger(__name__)
-
-API_KEY_PREFIX = 'lk'
-API_KEY_PARTS = 3
-LAST_USED_UPDATE_INTERVAL = timedelta(minutes=5)
-API_KEY_CACHE_TTL_SECONDS = 60
-
-# Validated keys indexed by key_hash, so most requests skip the database.
-# Revoking removes the entry right away (revoke_api_key_service); deactivating
-# the user takes up to API_KEY_CACHE_TTL_SECONDS to apply.
-api_key_cache = TTLCache(maxsize=1000, ttl=API_KEY_CACHE_TTL_SECONDS)
+KEY_PARTS = 3
+CACHE_SECONDS = 60
 
 
-def generate_api_key() -> tuple[str, str]:
-    # Hex prefix never contains '_', so the key can be split safely
-    prefix = secrets.token_hex(4)
-    secret = secrets.token_urlsafe(32)
-    return f'{API_KEY_PREFIX}_{prefix}_{secret}', prefix
-
-
-def hash_api_key(raw_key: str) -> str:
-    # SHA-256 is enough here: the key has 256 random bits, unlike a password
-    return hashlib.sha256(raw_key.encode()).hexdigest()
-
-
-@dataclass(frozen=True)
-class ApiKeyPrincipal:
-    user: User
+class KeyInfo(NamedTuple):
     key_id: UUID
     scopes: frozenset[str]
-    # Kept so a cached key is still rejected once it expires
     expires_at: datetime | None
 
 
-async def get_api_key_principal(
-    request: Request,
-    session: AsyncSession = Depends(get_session),
-    raw_key: str | None = Security(api_key_header),
-) -> ApiKeyPrincipal:
-    return await authenticate_api_key(request, session, raw_key)
+def generate_api_key() -> tuple[str, str]:
+    prefix = secrets.token_hex(4)
+    raw_key = f'lk_{prefix}_{secrets.token_urlsafe(32)}'
+    return raw_key, prefix
 
 
-async def get_api_key_principal_or_query(
-    request: Request,
-    session: AsyncSession = Depends(get_session),
-    header_key: str | None = Security(api_key_header),
-    query_key: str | None = Security(api_key_query),
-) -> ApiKeyPrincipal:
-    return await authenticate_api_key(
-        request, session, header_key or query_key
-    )
+def hash_api_key(raw_key: str) -> str:
+    return hashlib.sha256(raw_key.encode()).hexdigest()
 
 
-async def authenticate_api_key(
-    request: Request, session: AsyncSession, raw_key: str | None
-) -> ApiKeyPrincipal:
-    # Same response for every failure, so callers can't tell which check failed
-    invalid_key_exception = HTTPException(
+def unauthorized() -> HTTPException:
+    return HTTPException(
         status_code=HTTPStatus.UNAUTHORIZED,
         detail='Invalid API key',
         headers={'WWW-Authenticate': 'ApiKey'},
     )
-    if not raw_key:
-        logger.warning('api key rejected: no X-API-Key header or key param')
-        raise invalid_key_exception
 
-    # maxsplit=2 because the secret itself may contain '_'
-    parts = raw_key.split('_', 2)
-    if len(parts) != API_KEY_PARTS or parts[0] != API_KEY_PREFIX:
-        logger.warning(
-            "api key rejected: malformed key, expected 'lk_<prefix>_<secret>'"
-        )
-        raise invalid_key_exception
 
-    key_hash = hash_api_key(raw_key)
-    now = datetime.now(tz=timezone.utc)
+def cache_name(key_hash: str) -> str:
+    return f'api_key:{key_hash}'
 
-    # Cache hit: the hash matched a key already validated, no database query
-    cached_principal = api_key_cache.get(key_hash)
-    if cached_principal is not None:
-        is_expired = (
-            cached_principal.expires_at is not None
-            and cached_principal.expires_at <= now
-        )
-        if is_expired:
-            api_key_cache.pop(key_hash, None)
-            logger.warning('api key rejected: prefix %s expired', parts[1])
-            raise invalid_key_exception
 
-        request.state.client = f'key:{cached_principal.key_id}'
-        return cached_principal
+async def forget_api_key(key_hash: str) -> None:
+    # Called on revoke so the change applies in every app instance
+    await redis_client.delete(cache_name(key_hash))
 
+
+async def load_key(
+    session: AsyncSession, raw_key: str, key_hash: str, now: datetime
+) -> KeyInfo:
+    parts = raw_key.split('_')
+    prefix = parts[1] if len(parts) == KEY_PARTS else ''
     row = (
         await session.execute(
             select(ApiKey, User)
             .join(User, ApiKey.user_id == User.id)
-            .where(ApiKey.prefix == parts[1])
+            .where(ApiKey.prefix == prefix)
         )
     ).first()
     if row is None:
-        logger.warning('api key rejected: prefix %s not found', parts[1])
-        raise invalid_key_exception
+        raise unauthorized()
 
     api_key, user = row
     if not hmac.compare_digest(api_key.key_hash, key_hash):
-        logger.warning(
-            'api key rejected: wrong secret for prefix %s', parts[1]
-        )
-        raise invalid_key_exception
+        raise unauthorized()
+    if api_key.revoked_at is not None or not user.is_active:
+        raise unauthorized()
+    if api_key.expires_at is not None and api_key.expires_at <= now:
+        raise unauthorized()
 
-    # Checked whenever the key is loaded from the database. Revoking applies
-    # immediately (the revoke removes the cache entry); expiring is also
-    # checked on cache hits; deactivating the user applies once the entry
-    # leaves the cache
-    is_expired = api_key.expires_at is not None and api_key.expires_at <= now
-    if api_key.revoked_at is not None or is_expired or not user.is_active:
-        logger.warning(
-            'api key rejected: prefix %s revoked=%s expired=%s user_active=%s',
-            parts[1],
-            api_key.revoked_at is not None,
-            is_expired,
-            user.is_active,
-        )
-        raise invalid_key_exception
-
-    # Repeated in the WHERE so concurrent requests write only once
-    stale_before = now - LAST_USED_UPDATE_INTERVAL
+    # Update last_used_at at most once every 5 minutes
+    stale_before = now - timedelta(minutes=5)
     if api_key.last_used_at is None or api_key.last_used_at < stale_before:
         await session.execute(
             update(ApiKey)
@@ -161,34 +96,75 @@ async def authenticate_api_key(
         )
         await session.commit()
 
-    # Used by the rate limiter key_func
-    request.state.client = f'key:{api_key.id}'
-
-    principal = ApiKeyPrincipal(
-        user=user,
+    return KeyInfo(
         key_id=api_key.id,
         scopes=frozenset(api_key.scopes),
         expires_at=api_key.expires_at,
     )
-    api_key_cache[key_hash] = principal
-    return principal
+
+
+def encode(info: KeyInfo) -> str:
+    return json.dumps(
+        {
+            'key_id': str(info.key_id),
+            'scopes': sorted(info.scopes),
+            'expires_at': info.expires_at.isoformat()
+            if info.expires_at
+            else None,
+        }
+    )
+
+
+def decode(value: str) -> KeyInfo:
+    data = json.loads(value)
+    return KeyInfo(
+        key_id=UUID(data['key_id']),
+        scopes=frozenset(data['scopes']),
+        expires_at=datetime.fromisoformat(data['expires_at'])
+        if data['expires_at']
+        else None,
+    )
+
+
+async def check_key(session: AsyncSession, raw_key: str) -> KeyInfo:
+    key_hash = hash_api_key(raw_key)
+    now = datetime.now(tz=timezone.utc)
+
+    cached = await redis_client.get(cache_name(key_hash))
+    if cached is not None:
+        info = decode(cached)
+    else:
+        info = await load_key(session, raw_key, key_hash, now)
+        await redis_client.set(
+            cache_name(key_hash), encode(info), ex=CACHE_SECONDS
+        )
+
+    # A cached key can expire before its cache entry does
+    if info.expires_at is not None and info.expires_at <= now:
+        await forget_api_key(key_hash)
+        raise unauthorized()
+    return info
 
 
 def require_scope(scope: Scope, allow_query: bool = False):
-    get_principal = (
-        get_api_key_principal_or_query
-        if allow_query
-        else get_api_key_principal
-    )
-
     async def dependency(
-        principal: ApiKeyPrincipal = Depends(get_principal),
-    ) -> ApiKeyPrincipal:
-        if scope not in principal.scopes:
+        request: Request,
+        session: AsyncSession = Depends(get_session),
+        header_key: str | None = Security(api_key_header),
+        query_key: str | None = Security(api_key_query),
+    ):
+        raw_key = header_key or (query_key if allow_query else None)
+        if not raw_key:
+            raise unauthorized()
+
+        info = await check_key(session, raw_key)
+        if scope not in info.scopes:
             raise HTTPException(
                 status_code=HTTPStatus.FORBIDDEN,
                 detail='API key lacks the required scope',
             )
-        return principal
+
+        # Used by the rate limiter to count requests per key
+        request.state.client = f'key:{info.key_id}'
 
     return dependency

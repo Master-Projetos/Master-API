@@ -5,9 +5,6 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field
 from app.modules.user.model import UserRole
 
 
-class EmailChangeRequest(BaseModel):
-    new_email: EmailStr
-
 class UserCreate(BaseModel):
     model_config = ConfigDict(
         json_schema_extra={
@@ -37,12 +34,11 @@ class UserUpdate(BaseModel):
                     'password': 'troque-esta-senha',
                 }
             ]
-        }, extra='forbid'
+        },
+        extra='forbid',
     )
 
     username: str | None = Field(default=None, min_length=3, max_length=50)
-    password: str | None = Field(default=None, min_length=8, max_length=128)
-
 
 class AdminUserUpdate(UserUpdate):
     model_config = ConfigDict(

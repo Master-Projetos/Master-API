@@ -31,8 +31,10 @@ def send_mail(to: str, subject: str, message: str) -> bool:
                 server.starttls()
             server.login(settings.SMTP_USER, settings.SMTP_PASSWORD)
             server.send_message(email)
-    except (SMTPException, OSError):
-        logger.exception('Failed to send email to %s (subject=%s)', to, subject)
+    except SMTPException, OSError:
+        logger.exception(
+            'Failed to send email to %s (subject=%s)', to, subject
+        )
         return False
 
     return True
