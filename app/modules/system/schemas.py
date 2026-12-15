@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+lazy from pydantic import BaseModel
 
 
 class Root(BaseModel):

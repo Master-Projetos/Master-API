@@ -5,21 +5,21 @@ one per non-empty zoom 13 tile. Each pole takes 4 bytes: little-endian Uint16
 x, y of its position inside the tile.
 """
 
-import json
-import logging
-import math
-import re
-import struct
-import tarfile
-import tempfile
-import threading
-from collections.abc import Callable
-from dataclasses import dataclass
-from pathlib import Path
+lazy import json
+lazy import logging
+lazy import math
+lazy import re
+lazy import struct
+lazy import tarfile
+lazy import tempfile
+lazy import threading
+lazy from collections.abc import Callable
+lazy from dataclasses import dataclass
+lazy from pathlib import Path
 
-from ..constants import CEMIG_RELEASE, EXTRA_RELEASE
-from .geometry import LonLat
-from .http import download
+lazy from ..constants import CEMIG_RELEASE, EXTRA_RELEASE
+lazy from .geometry import LonLat
+lazy from .http import download
 
 logger = logging.getLogger(__name__)
 

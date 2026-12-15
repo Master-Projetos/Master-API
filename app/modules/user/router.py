@@ -1,20 +1,20 @@
-from http import HTTPStatus
-from uuid import UUID
+lazy from http import HTTPStatus
+lazy from uuid import UUID
 
-from fastapi import APIRouter, HTTPException
+lazy from fastapi import APIRouter, HTTPException
 
-from app.core.database import SessionDep
-from app.core.auth import CurrentAdmin, CurrentUser
-from app.modules.user.schemas import (
+lazy from app.core.database import SessionDep
+lazy from app.core.auth import CurrentAdmin, CurrentUser
+lazy from app.modules.user.schemas import (
     AdminUserUpdate,
     UserCreate,
     UserPublic,
     UserUpdate,
 )
-from app.modules.user.security.router import (
+lazy from app.modules.user.security.router import (
     router as security_router,
 )
-from app.modules.user.services import (
+lazy from app.modules.user.services import (
     create_user_service,
     get_users_service,
     update_user_service,

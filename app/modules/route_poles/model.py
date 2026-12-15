@@ -1,9 +1,9 @@
-from collections.abc import Iterable
-from datetime import date
-from typing import NamedTuple
-from uuid import UUID
+lazy from collections.abc import Iterable
+lazy from datetime import date
+lazy from typing import NamedTuple
+lazy from uuid import UUID
 
-from sqlalchemy import (
+lazy from sqlalchemy import (
     JSON,
     ColumnElement,
     Date,
@@ -15,10 +15,10 @@ from sqlalchemy import (
     UniqueConstraint,
     select,
 )
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+lazy from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.core.database import Base
-from app.modules.route_poles.analysis.kmz import KmzKind
+lazy from app.core.database import Base
+lazy from app.modules.route_poles.analysis.kmz import KmzKind
 
 # Every kind but the first has a nullable column
 OPTIONAL_KMZ = tuple(kind for kind in KmzKind if kind != KmzKind.POLES)

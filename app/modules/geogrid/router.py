@@ -1,6 +1,6 @@
-from fastapi import APIRouter
+lazy from fastapi import APIRouter
 
-from app.modules.geogrid.viability_report.router import viability_router
+lazy from app.modules.geogrid.viability_report.router import viability_router
 
 geogrid_router = APIRouter()
 

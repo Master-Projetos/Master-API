@@ -1,12 +1,12 @@
-from uuid import UUID
+lazy from uuid import UUID
 
-from fastapi import HTTPException
-from sqlalchemy.exc import IntegrityError
+lazy from fastapi import HTTPException
+lazy from sqlalchemy.exc import IntegrityError
 lazy from sqlalchemy import select, update
 lazy from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.modules.poles.licensed_poles.model import LicensedPoles
-from app.modules.poles.projects.schemas import (
+lazy from app.modules.poles.licensed_poles.model import LicensedPoles
+lazy from app.modules.poles.projects.schemas import (
     ProjectPolesCreate,
     ProjectPolesUpdate,
 )

@@ -1,26 +1,26 @@
-import logging
-from collections.abc import Callable
-from contextlib import asynccontextmanager, contextmanager
-from dataclasses import dataclass
-from http import HTTPStatus
-from pathlib import PurePath
-from typing import Annotated
+lazy import logging
+lazy from collections.abc import Callable
+lazy from contextlib import asynccontextmanager, contextmanager
+lazy from dataclasses import dataclass
+lazy from http import HTTPStatus
+lazy from pathlib import PurePath
+lazy from typing import Annotated
 
-from fastapi import Depends, File, Form, HTTPException, Security, UploadFile
-from fastapi.concurrency import run_in_threadpool
-from fastapi.exceptions import RequestValidationError
-from pydantic import BaseModel, ValidationError
-from sqlalchemy.exc import IntegrityError
-from sqlalchemy.ext.asyncio import AsyncSession
+lazy from fastapi import Depends, File, Form, HTTPException, Security, UploadFile
+lazy from fastapi.concurrency import run_in_threadpool
+lazy from fastapi.exceptions import RequestValidationError
+lazy from pydantic import BaseModel, ValidationError
+lazy from sqlalchemy.exc import IntegrityError
+lazy from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.api_key import require_scope
-from app.modules.api_key.model import Scope
-from app.modules.route_poles.analysis.errors import AnalysisError, SourceError
-from app.modules.route_poles.constants import (
+lazy from app.core.api_key import require_scope
+lazy from app.modules.api_key.model import Scope
+lazy from app.modules.route_poles.analysis.errors import AnalysisError, SourceError
+lazy from app.modules.route_poles.constants import (
     DEFAULT_RADIUS_M,
     MAX_UPLOAD_BYTES,
 )
-from app.modules.route_poles.schemas import AnalysisOptions, RouteUploadOptions
+lazy from app.modules.route_poles.schemas import AnalysisOptions, RouteUploadOptions
 
 logger = logging.getLogger(__name__)
 

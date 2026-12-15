@@ -1,14 +1,14 @@
-from http import HTTPStatus
-from typing import Annotated
+lazy from http import HTTPStatus
+lazy from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, Path, Query, Request
-from sqlalchemy.ext.asyncio import AsyncSession
+lazy from fastapi import APIRouter, HTTPException, Path, Query, Request
+lazy from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.limiter import limiter
-from app.core.database import SessionDep
-from app.modules.route_poles.analysis.licensing import comparison_kmz
-from app.modules.route_poles.analysis.pipeline import run_licensed
-from app.modules.route_poles.licensed_services import (
+lazy from app.core.limiter import limiter
+lazy from app.core.database import SessionDep
+lazy from app.modules.route_poles.analysis.licensing import comparison_kmz
+lazy from app.modules.route_poles.analysis.pipeline import run_licensed
+lazy from app.modules.route_poles.licensed_services import (
     compare_licensed,
     delete_licensed,
     get_licensed,
@@ -16,9 +16,9 @@ from app.modules.route_poles.licensed_services import (
     save_licensed,
 )
 
-from .backbone_schemas import BackboneJobPublic
-from .backbones import spawn_backbone_job
-from .dependencies import (
+lazy from .backbone_schemas import BackboneJobPublic
+lazy from .backbones import spawn_backbone_job
+lazy from .dependencies import (
     BackboneOptionsDep,
     LicensedDep,
     RoutesDep,
@@ -28,8 +28,8 @@ from .dependencies import (
     save_conflicts,
     write_scope,
 )
-from .licensed_schemas import LicensedSetDetail, LicensedSetSummary
-from .presenters import (
+lazy from .licensed_schemas import LicensedSetDetail, LicensedSetSummary
+lazy from .presenters import (
     job_public,
     kmz_download,
     licensed_detail,

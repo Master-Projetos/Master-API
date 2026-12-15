@@ -1,8 +1,8 @@
 from decimal import Decimal
 
-from pydantic import BaseModel, ConfigDict, Field
+lazy from pydantic import BaseModel, ConfigDict, Field
 
-from app.modules.stock.materials.model import Category, Unit
+lazy from app.modules.stock.materials.model import Category, Unit
 
 
 class MaterialBase(BaseModel):

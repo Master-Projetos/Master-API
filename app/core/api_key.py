@@ -1,21 +1,21 @@
-import hashlib
-import hmac
-import json
-import secrets
-from datetime import datetime, timedelta, timezone
-from http import HTTPStatus
-from typing import NamedTuple
-from uuid import UUID
+lazy import hashlib
+lazy import hmac
+lazy import json
+lazy import secrets
+lazy from datetime import datetime, timedelta, timezone
+lazy from http import HTTPStatus
+lazy from typing import NamedTuple
+lazy from uuid import UUID
 
-from fastapi import Depends, HTTPException, Request, Security
-from fastapi.security import APIKeyHeader, APIKeyQuery
-from sqlalchemy import or_, select, update
-from sqlalchemy.ext.asyncio import AsyncSession
+lazy from fastapi import Depends, HTTPException, Request, Security
+lazy from fastapi.security import APIKeyHeader, APIKeyQuery
+lazy from sqlalchemy import or_, select, update
+lazy from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.database import get_session
-from app.core.redis import redis_client
-from app.modules.api_key.model import ApiKey, Scope
-from app.modules.user.model import User
+lazy from app.core.database import get_session
+lazy from app.core.redis import redis_client
+lazy from app.modules.api_key.model import ApiKey, Scope
+lazy from app.modules.user.model import User
 
 api_key_header = APIKeyHeader(name='X-API-Key', auto_error=False)
 api_key_query = APIKeyQuery(name='key', auto_error=False)
@@ -104,15 +104,11 @@ async def load_key(
 
 
 def encode(info: KeyInfo) -> str:
-    return json.dumps(
-        {
-            'key_id': str(info.key_id),
-            'scopes': sorted(info.scopes),
-            'expires_at': info.expires_at.isoformat()
-            if info.expires_at
-            else None,
-        }
-    )
+    return json.dumps({
+        'key_id': str(info.key_id),
+        'scopes': sorted(info.scopes),
+        'expires_at': info.expires_at.isoformat() if info.expires_at else None,
+    })
 
 
 def decode(value: str) -> KeyInfo:

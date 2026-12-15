@@ -1,8 +1,8 @@
-from uuid import UUID
+lazy from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+lazy from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
-from app.modules.user.model import UserRole
+lazy from app.modules.user.model import UserRole
 
 
 class UserCreate(BaseModel):
@@ -39,6 +39,7 @@ class UserUpdate(BaseModel):
     )
 
     username: str | None = Field(default=None, min_length=3, max_length=50)
+
 
 class AdminUserUpdate(UserUpdate):
     model_config = ConfigDict(

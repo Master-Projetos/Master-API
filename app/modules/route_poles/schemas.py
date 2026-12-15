@@ -1,11 +1,11 @@
-from datetime import date, datetime
-from uuid import UUID
-from typing import Annotated
+lazy from datetime import date, datetime
+lazy from uuid import UUID
+lazy from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+lazy from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from app.modules.route_poles.analysis.kmz import KmzKind
-from app.modules.route_poles.constants import DEFAULT_RADIUS_M, MAX_RADIUS_M
+lazy from app.modules.route_poles.analysis.kmz import KmzKind
+lazy from app.modules.route_poles.constants import DEFAULT_RADIUS_M, MAX_RADIUS_M
 
 CableType = Annotated[str, Field(min_length=1, max_length=50)]
 CityName = Annotated[str, Field(max_length=100)]

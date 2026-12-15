@@ -1,11 +1,11 @@
-from fastapi import APIRouter
+lazy from fastapi import APIRouter
 
-from app.modules.system.router import router as system_router
-from app.modules.api_key.router import router as api_keys_router
-from app.modules.auth.router import router as auth_router
-from app.modules.user.router import router as user_router
-from app.modules.swap.router import router as swap_router
-from app.modules.route_poles.router import router as route_poles_router
+lazy from app.modules.system.router import router as system_router
+lazy from app.modules.api_key.router import router as api_keys_router
+lazy from app.modules.auth.router import router as auth_router
+lazy from app.modules.user.router import router as user_router
+lazy from app.modules.swap.router import router as swap_router
+lazy from app.modules.route_poles.router import router as route_poles_router
 
 
 v1_router = APIRouter()

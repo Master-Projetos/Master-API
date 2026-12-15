@@ -1,9 +1,9 @@
-from uuid import UUID
+lazy from uuid import UUID
 
-from pydantic import AliasPath, BaseModel, ConfigDict, Field
+lazy from pydantic import AliasPath, BaseModel, ConfigDict, Field
 
-from app.modules.stock.materials.model import Category, Unit
-from app.modules.stock.model import Group
+lazy from app.modules.stock.materials.model import Category, Unit
+lazy from app.modules.stock.model import Group
 
 
 class StockCreate(BaseModel):

@@ -1,16 +1,16 @@
-from http import HTTPStatus
-from uuid import UUID
+lazy from http import HTTPStatus
+lazy from uuid import UUID
 
-from fastapi import APIRouter, HTTPException, Response
+lazy from fastapi import APIRouter, HTTPException, Response
 
-from app.modules.api_key.schemas import (
+lazy from app.modules.api_key.schemas import (
     ApiKeyCreate,
     ApiKeyCreated,
     ApiKeyPublic,
 )
-from app.core.database import SessionDep
-from app.core.auth import CurrentAdmin, CurrentUser
-from app.modules.api_key.services import (
+lazy from app.core.database import SessionDep
+lazy from app.core.auth import CurrentAdmin, CurrentUser
+lazy from app.modules.api_key.services import (
     create_api_key_service,
     list_api_keys_service,
     revoke_api_key_service,

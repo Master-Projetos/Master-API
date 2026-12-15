@@ -1,11 +1,11 @@
-import logging
-from io import BytesIO
+lazy import logging
+lazy from io import BytesIO
 
-import pandas as pd
-import requests
+lazy import pandas as pd
+lazy import requests
 
-from app.core.constants import SWAP_V5_SHEET_URL
-from app.modules.swap.common import (
+lazy from app.core.constants import SWAP_V5_SHEET_URL
+lazy from app.modules.swap.common import (
     CHECKED,
     DATE_COLUMNS,
     MISSING_INFO,

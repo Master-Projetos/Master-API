@@ -1,17 +1,17 @@
-import logging
-from datetime import datetime
-from collections.abc import AsyncGenerator
-from typing import Annotated
-from fastapi import Depends
-from sqlalchemy import func
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
-from sqlalchemy.ext.asyncio import (
+lazy import logging
+lazy from datetime import datetime
+lazy from collections.abc import AsyncGenerator
+lazy from typing import Annotated
+lazy from fastapi import Depends
+lazy from sqlalchemy import func
+lazy from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+lazy from sqlalchemy.ext.asyncio import (
     AsyncSession,
     create_async_engine,
     async_sessionmaker,
 )
-from uuid import UUID, uuid4
-from app.core.settings import get_settings
+lazy from uuid import UUID, uuid4
+lazy from app.core.settings import get_settings
 
 
 settings = get_settings()

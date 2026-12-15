@@ -1,16 +1,16 @@
-from datetime import datetime, timedelta, timezone
-from uuid import UUID
+lazy from datetime import datetime, timedelta, timezone
+lazy from uuid import UUID
 
-import jwt
-from sqlalchemy import select, Update
-from sqlalchemy.exc import IntegrityError
-from sqlalchemy.ext.asyncio import AsyncSession
+lazy import jwt
+lazy from sqlalchemy import select, Update
+lazy from sqlalchemy.exc import IntegrityError
+lazy from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.settings import get_settings
-from app.core.auth import get_password_hash, verify_password
-from app.modules.api_key.model import ApiKey
+lazy from app.core.settings import get_settings
+lazy from app.core.auth import get_password_hash, verify_password
+lazy from app.modules.api_key.model import ApiKey
 
-from app.modules.user.model import User
+lazy from app.modules.user.model import User
 
 settings = get_settings()
 EMAIL_CONFIRMATION_EXPIRE_MINUTES = 30
@@ -21,7 +21,9 @@ async def request_email_change_service(
 ) -> str | None:
     user = await session.get(User, user_id)
 
-    if user is None or not verify_password(user_password, user.hashed_password):
+    if user is None or not verify_password(
+        user_password, user.hashed_password
+    ):
         raise ValueError('Invalid or expired link')
 
     new_email = new_email.lower().strip()

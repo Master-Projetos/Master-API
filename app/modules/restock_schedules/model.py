@@ -1,9 +1,9 @@
-from datetime import date
+lazy from datetime import date
 
-from sqlalchemy import String, Date, CheckConstraint
-from sqlalchemy.orm import Mapped, mapped_column
+lazy from sqlalchemy import String, Date, CheckConstraint
+lazy from sqlalchemy.orm import Mapped, mapped_column
 
-from app.core.database import Base
+lazy from app.core.database import Base
 
 
 class Restock(Base):

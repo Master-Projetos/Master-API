@@ -1,13 +1,13 @@
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
-from slowapi.errors import RateLimitExceeded
+lazy from fastapi import FastAPI
+lazy from fastapi.middleware.cors import CORSMiddleware
+lazy from slowapi.errors import RateLimitExceeded
 
-from app.api.v1.router import v1_router
-from app.api.v2.router import v2_router
+lazy from app.api.v1.router import v1_router
+lazy from app.api.v2.router import v2_router
 
-from app.core.limiter import limiter, rate_limit_handler
-from app.core.logger import setup_logging
-from app.core.settings import get_settings
+lazy from app.core.limiter import limiter, rate_limit_handler
+lazy from app.core.logger import setup_logging
+lazy from app.core.settings import get_settings
 
 setup_logging()
 

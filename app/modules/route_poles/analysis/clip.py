@@ -1,10 +1,10 @@
 """Cuts cables at the border of a city."""
 
-import math
+lazy import math
 
-from .city import Area
-from .geometry import LonLat
-from .routes import Cable
+lazy from .city import Area
+lazy from .geometry import LonLat
+lazy from .routes import Cable
 
 # Sampling step (degrees, ~11 m) and precision of the cut at a city border
 CLIP_STEP = 1e-4

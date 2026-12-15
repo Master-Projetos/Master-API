@@ -1,11 +1,11 @@
-from datetime import datetime, timedelta, timezone
-from uuid import UUID
+lazy from datetime import datetime, timedelta, timezone
+lazy from uuid import UUID
 
-from sqlalchemy import func, or_, select
-from sqlalchemy.ext.asyncio import AsyncSession
+lazy from sqlalchemy import func, or_, select
+lazy from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.api_key import forget_api_key, generate_api_key, hash_api_key
-from app.modules.api_key.model import ApiKey, Scope
+lazy from app.core.api_key import forget_api_key, generate_api_key, hash_api_key
+lazy from app.modules.api_key.model import ApiKey, Scope
 
 MAX_ACTIVE_KEYS_PER_USER = 10
 

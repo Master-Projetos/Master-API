@@ -1,24 +1,24 @@
-import asyncio
-from dataclasses import dataclass
-from datetime import date, datetime
-from typing import NamedTuple
-from uuid import UUID
+lazy import asyncio
+lazy from dataclasses import dataclass
+lazy from datetime import date, datetime
+lazy from typing import NamedTuple
+lazy from uuid import UUID
 
-from sqlalchemy import delete, select
-from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import selectinload, undefer
+lazy from sqlalchemy import delete, select
+lazy from sqlalchemy.ext.asyncio import AsyncSession
+lazy from sqlalchemy.orm import selectinload, undefer
 
-from app.modules.route_poles.analysis.geometry import LonLat
-from app.modules.route_poles.analysis.licensing import (
+lazy from app.modules.route_poles.analysis.geometry import LonLat
+lazy from app.modules.route_poles.analysis.licensing import (
     CityComparison,
     Lines,
     compare_city,
     decode_cable_lines,
     poles_near,
 )
-from app.modules.route_poles.analysis.routes import Marker, read_markers
-from app.modules.route_poles.constants import LICENSED_CABLE_M, SAME_POLE_M
-from app.modules.route_poles.model import (
+lazy from app.modules.route_poles.analysis.routes import Marker, read_markers
+lazy from app.modules.route_poles.constants import LICENSED_CABLE_M, SAME_POLE_M
+lazy from app.modules.route_poles.model import (
     Backbone,
     BackboneCity,
     LicensedCity,
@@ -26,7 +26,7 @@ from app.modules.route_poles.model import (
     RouteAnalysis,
     ref_condition,
 )
-from app.modules.route_poles.schemas import LicensedData
+lazy from app.modules.route_poles.schemas import LicensedData
 
 
 class UsedSource(NamedTuple):

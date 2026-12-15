@@ -1,32 +1,32 @@
-from http import HTTPStatus
-from urllib.parse import quote
-from uuid import UUID
+lazy from http import HTTPStatus
+lazy from urllib.parse import quote
+lazy from uuid import UUID
 
-from fastapi import HTTPException, Request, Response
-from pydantic import BaseModel
+lazy from fastapi import HTTPException, Request, Response
+lazy from pydantic import BaseModel
 
-from app.modules.route_poles.analysis.kmz import KmzKind
-from app.modules.route_poles.analysis_service import AnalysisRow
-from app.modules.route_poles.backbone_services import BackboneRow
-from app.modules.route_poles.constants import DISPLACED_POLE_M
-from app.modules.route_poles.jobs import BackboneJob
-from app.modules.route_poles.licensed_services import CityResult, SetResult
-from app.modules.route_poles.model import LicensedSet, StoredKmz
+lazy from app.modules.route_poles.analysis.kmz import KmzKind
+lazy from app.modules.route_poles.analysis_service import AnalysisRow
+lazy from app.modules.route_poles.backbone_services import BackboneRow
+lazy from app.modules.route_poles.constants import DISPLACED_POLE_M
+lazy from app.modules.route_poles.jobs import BackboneJob
+lazy from app.modules.route_poles.licensed_services import CityResult, SetResult
+lazy from app.modules.route_poles.model import LicensedSet, StoredKmz
 
-from .backbone_schemas import (
+lazy from .backbone_schemas import (
     BackboneCityDetail,
     BackboneCityPublic,
     BackboneDetail,
     BackboneJobPublic,
     BackbonePublic,
 )
-from .licensed_schemas import (
+lazy from .licensed_schemas import (
     LicensedCityResult,
     LicensedSetDetail,
     LicensedSetSummary,
     LicensedSource,
 )
-from .schemas import RouteAnalysisDetail, RouteAnalysisPublic
+lazy from .schemas import RouteAnalysisDetail, RouteAnalysisPublic
 
 KMZ_MEDIA_TYPE = 'application/vnd.google-earth.kmz'
 KMZ_FILE_PREFIX = {

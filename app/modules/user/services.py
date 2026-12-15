@@ -1,13 +1,13 @@
-from uuid import UUID
+lazy from uuid import UUID
 
-from sqlalchemy import func, select
-from sqlalchemy.exc import IntegrityError
-from sqlalchemy.ext.asyncio import AsyncSession
+lazy from sqlalchemy import func, select
+lazy from sqlalchemy.exc import IntegrityError
+lazy from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.auth import get_password_hash
+lazy from app.core.auth import get_password_hash
 
-from app.modules.user.model import User, UserRole
-from app.modules.user.schemas import (
+lazy from app.modules.user.model import User, UserRole
+lazy from app.modules.user.schemas import (
     AdminUserUpdate,
     UserCreate,
     UserUpdate,
@@ -69,8 +69,8 @@ async def update_user_service(
 
     conflicting_user = await session.scalar(
         select(User).where(
-            (User.id != user_id)
-            & User.username == updated_fields.get('username'),
+            (User.id != user_id) & User.username
+            == updated_fields.get('username'),
         )
     )
     if conflicting_user:
@@ -85,11 +85,14 @@ async def update_user_service(
         )
     )
     if is_losing_admin_access:
-        active_admins_count = await session.scalar(
-            select(func.count())
-            .select_from(User)
-            .where(User.role == UserRole.ADMIN, User.is_active.is_(True))
-        ) or 0
+        active_admins_count = (
+            await session.scalar(
+                select(func.count())
+                .select_from(User)
+                .where(User.role == UserRole.ADMIN, User.is_active.is_(True))
+            )
+            or 0
+        )
         if active_admins_count <= 1:
             raise ValueError('Cannot remove the last active admin.')
 

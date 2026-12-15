@@ -10,22 +10,22 @@ only per side: matched + unused is the licensed poles and matched poles in
 use + unlicensed is the poles in use.
 """
 
-import json
-import math
-import zlib
-from collections import defaultdict
-from dataclasses import dataclass
+lazy import json
+lazy import math
+lazy import zlib
+lazy from collections import defaultdict
+lazy from dataclasses import dataclass
 
-from ..constants import (
+lazy from ..constants import (
     DISPLACED_POLE_M,
     MATCH_TOLERANCE_M,
     SEQUENCE_MAX_COS,
     SEQUENCE_SPAN_M,
 )
-from .city import City
-from .geometry import XY, Grid, LocalProjection, LonLat, segment_distance
-from .kmz import PointGroup, points_kmz
-from .routes import Cable, Marker
+lazy from .city import City
+lazy from .geometry import XY, Grid, LocalProjection, LonLat, segment_distance
+lazy from .kmz import PointGroup, points_kmz
+lazy from .routes import Cable, Marker
 
 Lines = list[list[LonLat]]
 COORDINATE_DECIMALS = 7

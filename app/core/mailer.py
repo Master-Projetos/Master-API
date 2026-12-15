@@ -1,8 +1,8 @@
-import logging
-from email.message import EmailMessage
-from smtplib import SMTP, SMTP_SSL, SMTPException
+lazy import logging
+lazy from email.message import EmailMessage
+lazy from smtplib import SMTP, SMTP_SSL, SMTPException
 
-from app.core.settings import get_settings
+lazy from app.core.settings import get_settings
 
 settings = get_settings()
 logger = logging.getLogger('mailer')

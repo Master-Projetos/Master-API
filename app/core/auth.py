@@ -1,22 +1,22 @@
-import asyncio
-from datetime import datetime, timedelta, timezone
-from http import HTTPStatus
-from typing import Annotated
-from uuid import UUID
+lazy import asyncio
+lazy from datetime import datetime, timedelta, timezone
+lazy from http import HTTPStatus
+lazy from typing import Annotated
+lazy from uuid import UUID
 
-import jwt
-from fastapi import Depends, HTTPException
-from fastapi.concurrency import run_in_threadpool
+lazy import jwt
+lazy from fastapi import Depends, HTTPException
+lazy from fastapi.concurrency import run_in_threadpool
 
-from fastapi.security import OAuth2PasswordBearer
-from pwdlib import PasswordHash
+lazy from fastapi.security import OAuth2PasswordBearer
+lazy from pwdlib import PasswordHash
 
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
+lazy from sqlalchemy import select
+lazy from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.database import get_session
-from app.core.settings import get_settings
-from app.modules.user.model import User, UserRole
+lazy from app.core.database import get_session
+lazy from app.core.settings import get_settings
+lazy from app.modules.user.model import User, UserRole
 
 settings = get_settings()
 

@@ -1,10 +1,10 @@
-from uuid import UUID
+lazy from uuid import UUID
 lazy from datetime import datetime
 
 lazy from pydantic import BaseModel, ConfigDict, Field
 
-from app.modules.poles.licensed_poles.schemas import LicensedPolesGet
-from app.modules.poles.projects.model import ProjectType
+lazy from app.modules.poles.licensed_poles.schemas import LicensedPolesGet
+lazy from app.modules.poles.projects.model import ProjectType
 
 
 class ProjectPolesCreate(BaseModel):

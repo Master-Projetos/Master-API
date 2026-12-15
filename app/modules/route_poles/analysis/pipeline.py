@@ -6,15 +6,15 @@ can't be analysed (SourceError when IBGE is down) and OSError when a pole base
 can't be downloaded.
 """
 
-import logging
-import re
-from collections import defaultdict
-from collections.abc import Callable
-from datetime import date
-from pathlib import PurePath
+lazy import logging
+lazy import re
+lazy from collections import defaultdict
+lazy from collections.abc import Callable
+lazy from datetime import date
+lazy from pathlib import PurePath
 
-from ..constants import CLOSE_POLE_M, STATES
-from ..schemas import (
+lazy from ..constants import CLOSE_POLE_M, STATES
+lazy from ..schemas import (
     AnalysisOptions,
     BackboneData,
     CableIn,
@@ -26,13 +26,13 @@ from ..schemas import (
     RouteUploadOptions,
     length_with_overlap,
 )
-from .city import City, find_cities, find_city
-from .city_poles import CityPoles, no_poles_error, poles_in_cities
-from .clip import clip_cables
-from .engine import RouteResult, analyze
-from .errors import AnalysisError, SourceError
-from .geometry import LonLat
-from .kmz import (
+lazy from .city import City, find_cities, find_city
+lazy from .city_poles import CityPoles, no_poles_error, poles_in_cities
+lazy from .clip import clip_cables
+lazy from .engine import RouteResult, analyze
+lazy from .errors import AnalysisError, SourceError
+lazy from .geometry import LonLat
+lazy from .kmz import (
     KmzKind,
     all_poles_kmz,
     near_poles_kmz,
@@ -40,8 +40,8 @@ from .kmz import (
     with_overlap_kmz,
     without_overlap_kmz,
 )
-from .licensing import assign_markers, encode_cable_lines
-from .routes import Cable, read_cables, read_markers
+lazy from .licensing import assign_markers, encode_cable_lines
+lazy from .routes import Cable, read_cables, read_markers
 
 logger = logging.getLogger(__name__)
 

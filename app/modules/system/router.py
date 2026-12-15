@@ -1,9 +1,9 @@
-import sys
-from fastapi import APIRouter, Request
+lazy import sys
+lazy from fastapi import APIRouter, Request
 
-from app.core.limiter import limiter
+lazy from app.core.limiter import limiter
 
-from app.modules.system.schemas import Root
+lazy from app.modules.system.schemas import Root
 
 router = APIRouter()
 

@@ -1,7 +1,7 @@
-from enum import StrEnum
-from sqlalchemy import Enum, String, true
-from sqlalchemy.orm import Mapped, mapped_column
-from app.core.database import Base
+lazy from enum import StrEnum
+lazy from sqlalchemy import Enum, String, true
+lazy from sqlalchemy.orm import Mapped, mapped_column
+lazy from app.core.database import Base
 
 
 class UserRole(StrEnum):

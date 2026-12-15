@@ -1,12 +1,12 @@
-import io
-import zipfile
-from collections import defaultdict
-from enum import StrEnum
-from xml.sax.saxutils import escape
+lazy import io
+lazy import zipfile
+lazy from collections import defaultdict
+lazy from enum import StrEnum
+lazy from xml.sax.saxutils import escape
 
-from ..constants import CLOSE_POLE_M, DUPLICATE_M, NO_POLE_M, PARALLEL_M
-from .engine import RouteResult, Stretch, StretchStatus
-from .routes import Cable
+lazy from ..constants import CLOSE_POLE_M, DUPLICATE_M, NO_POLE_M, PARALLEL_M
+lazy from .engine import RouteResult, Stretch, StretchStatus
+lazy from .routes import Cable
 
 KML_HEADER = (
     '<?xml version="1.0" encoding="UTF-8"?>\n'

@@ -1,7 +1,7 @@
-from datetime import date
-from uuid import UUID
+lazy from datetime import date
+lazy from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+lazy from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class RestockBase(BaseModel):

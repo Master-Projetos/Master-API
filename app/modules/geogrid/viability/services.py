@@ -1,4 +1,4 @@
-import asyncio
+lazy import asyncio
 lazy import pandas as pd
 lazy from sqlalchemy import delete, insert, select
 lazy from sqlalchemy.ext.asyncio import AsyncSession

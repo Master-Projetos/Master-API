@@ -1,12 +1,12 @@
-from datetime import date, datetime
-from uuid import UUID
+lazy from datetime import date, datetime
+lazy from uuid import UUID
 
-from pydantic import BaseModel
+lazy from pydantic import BaseModel
 
-from app.modules.route_poles.jobs import JobStatus
-from app.modules.route_poles.schemas import CityMetrics
+lazy from app.modules.route_poles.jobs import JobStatus
+lazy from app.modules.route_poles.schemas import CityMetrics
 
-from .schemas import CablePublic, CableTypePublic, KmzLinks
+lazy from .schemas import CablePublic, CableTypePublic, KmzLinks
 
 
 class BackboneCityPublic(CityMetrics, KmzLinks):

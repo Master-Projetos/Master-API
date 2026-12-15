@@ -1,15 +1,15 @@
-import re
-from typing import Annotated
+lazy import re
+lazy from typing import Annotated
 
-from fastapi import APIRouter, Path, Request
-from fastapi.concurrency import run_in_threadpool
+lazy from fastapi import APIRouter, Path, Request
+lazy from fastapi.concurrency import run_in_threadpool
 
-from app.core.limiter import limiter
-from app.modules.route_poles.analysis.kmz import KmzKind
-from app.modules.route_poles.analysis.pipeline import run_city_poles
+lazy from app.core.limiter import limiter
+lazy from app.modules.route_poles.analysis.kmz import KmzKind
+lazy from app.modules.route_poles.analysis.pipeline import run_city_poles
 
-from .dependencies import analysis_errors, read_scope
-from .presenters import KMZ_FILE_PREFIX, kmz_download
+lazy from .dependencies import analysis_errors, read_scope
+lazy from .presenters import KMZ_FILE_PREFIX, kmz_download
 
 router = APIRouter(prefix='/cities')
 

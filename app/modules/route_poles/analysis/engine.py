@@ -9,14 +9,14 @@ overlap unless an earlier cable (in file order) already covers it:
   both count.
 """
 
-import math
-from collections import defaultdict
-from dataclasses import dataclass, field
-from enum import StrEnum
+lazy import math
+lazy from collections import defaultdict
+lazy from dataclasses import dataclass, field
+lazy from enum import StrEnum
 
-from ..constants import DUPLICATE_M, NO_POLE_M, PARALLEL_COS, PARALLEL_M
-from .geometry import XY, Grid, LocalProjection, segment_distance, vincenty
-from .routes import Cable
+lazy from ..constants import DUPLICATE_M, NO_POLE_M, PARALLEL_COS, PARALLEL_M
+lazy from .geometry import XY, Grid, LocalProjection, segment_distance, vincenty
+lazy from .routes import Cable
 
 # Poles this far from a cable are mostly across the street: their density
 # estimates how many of the near poles are on the other side

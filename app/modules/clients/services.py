@@ -1,10 +1,10 @@
-import logging
-import re
-import threading
-import time
-from datetime import date
+lazy import logging
+lazy import re
+lazy import threading
+lazy import time
+lazy from datetime import date
 
-from fastapi import HTTPException
+lazy from fastapi import HTTPException
 lazy import pandas as pd
 
 lazy from app.core.constants import VIABILIDADE_SHEET_URL

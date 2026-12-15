@@ -1,4 +1,4 @@
-import logging
+lazy import logging
 
 
 class ColorFormatter(logging.Formatter):

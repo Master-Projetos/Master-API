@@ -1,6 +1,6 @@
-import math
-from collections import defaultdict
-from collections.abc import Iterator
+lazy import math
+lazy from collections import defaultdict
+lazy from collections.abc import Iterator
 
 # WGS 84
 EARTH_A = 6378137.0

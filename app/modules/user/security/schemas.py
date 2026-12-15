@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr, Field
+lazy from pydantic import BaseModel, EmailStr, Field
 
 
 class EmailChangeRequest(BaseModel):

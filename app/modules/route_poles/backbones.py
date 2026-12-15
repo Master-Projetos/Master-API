@@ -1,17 +1,17 @@
-import asyncio
-import logging
-from http import HTTPStatus
-from typing import Annotated
-from uuid import UUID
+lazy import asyncio
+lazy import logging
+lazy from http import HTTPStatus
+lazy from typing import Annotated
+lazy from uuid import UUID
 
-from fastapi import APIRouter, HTTPException, Path, Query, Request
+lazy from fastapi import APIRouter, HTTPException, Path, Query, Request
 
-from app.core.database import async_session
-from app.core.limiter import limiter
-from app.core.database import SessionDep
-from app.modules.route_poles.analysis.kmz import KmzKind
-from app.modules.route_poles.analysis.pipeline import run_backbone
-from app.modules.route_poles.backbone_services import (
+lazy from app.core.database import async_session
+lazy from app.core.limiter import limiter
+lazy from app.core.database import SessionDep
+lazy from app.modules.route_poles.analysis.kmz import KmzKind
+lazy from app.modules.route_poles.analysis.pipeline import run_backbone
+lazy from app.modules.route_poles.backbone_services import (
     BackboneRow,
     delete_backbone,
     get_backbone,
@@ -19,11 +19,11 @@ from app.modules.route_poles.backbone_services import (
     load_city_kmz,
     save_backbone,
 )
-from app.modules.route_poles.jobs import BackboneJob, create_job, get_job
-from app.modules.route_poles.schemas import AnalysisOptions, BackboneSearch
+lazy from app.modules.route_poles.jobs import BackboneJob, create_job, get_job
+lazy from app.modules.route_poles.schemas import AnalysisOptions, BackboneSearch
 
-from .backbone_schemas import BackboneDetail, BackboneJobPublic, BackbonePublic
-from .dependencies import (
+lazy from .backbone_schemas import BackboneDetail, BackboneJobPublic, BackbonePublic
+lazy from .dependencies import (
     BackboneOptionsDep,
     Upload,
     UploadDep,
@@ -32,7 +32,7 @@ from .dependencies import (
     save_conflicts,
     write_scope,
 )
-from .presenters import backbone_public, job_public, kmz_response
+lazy from .presenters import backbone_public, job_public, kmz_response
 
 logger = logging.getLogger(__name__)
 

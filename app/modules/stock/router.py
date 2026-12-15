@@ -1,4 +1,4 @@
-from uuid import UUID
+lazy from uuid import UUID
 
 lazy from fastapi import APIRouter, Security
 

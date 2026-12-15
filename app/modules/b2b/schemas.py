@@ -1,5 +1,5 @@
 lazy from datetime import datetime
-from decimal import Decimal
+lazy from decimal import Decimal
 
 lazy from pydantic import AnyUrl, BaseModel, ConfigDict, Field
 

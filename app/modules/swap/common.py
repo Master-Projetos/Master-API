@@ -1,8 +1,8 @@
-import logging
-import re
-from datetime import datetime
+lazy import logging
+lazy import re
+lazy from datetime import datetime
 
-import pandas as pd
+lazy import pandas as pd
 
 logger = logging.getLogger(__name__)
 

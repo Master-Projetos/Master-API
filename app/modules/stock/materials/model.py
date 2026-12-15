@@ -1,9 +1,9 @@
-import enum
+lazy import enum
 
-from sqlalchemy import CheckConstraint, Enum, String
-from sqlalchemy.orm import Mapped, mapped_column
+lazy from sqlalchemy import CheckConstraint, Enum, String
+lazy from sqlalchemy.orm import Mapped, mapped_column
 
-from app.core.database import Base
+lazy from app.core.database import Base
 
 
 class Category(str, enum.Enum):

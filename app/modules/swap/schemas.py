@@ -1,7 +1,7 @@
-from datetime import date
-from typing import Literal
+lazy from datetime import date
+lazy from typing import Literal
 
-from pydantic import BaseModel
+lazy from pydantic import BaseModel
 
 CheckStatus = Literal['checked', 'missing_info', 'unchecked']
 

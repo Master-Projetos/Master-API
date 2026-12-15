@@ -1,9 +1,9 @@
 lazy from fastapi import APIRouter, Security
 
-from app.core.database import SessionDep
-from app.core.api_key import require_scope
-from app.modules.api_key.model import Scope
-from app.modules.geogrid.viability.services import (
+lazy from app.core.database import SessionDep
+lazy from app.core.api_key import require_scope
+lazy from app.modules.api_key.model import Scope
+lazy from app.modules.geogrid.viability.services import (
     sync_viability_record,
     fetch_viability_record,
 )

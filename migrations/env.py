@@ -20,6 +20,7 @@ from app.modules.geogrid.viability.model import ViabilityModel
 from app.modules.b2b.model import B2bModel
 from app.modules.stock.materials.model import Material
 from app.modules.stock.model import Stock
+from app.modules.sites.model import SiteModel
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

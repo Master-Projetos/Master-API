@@ -4,10 +4,10 @@ Kept in memory, per process: it is only for watching an upload, so a restart
 (or another worker) loses it. The result itself is the stored backbone.
 """
 
-from dataclasses import dataclass, field
-from datetime import UTC, datetime
-from enum import StrEnum
-from uuid import UUID, uuid4
+lazy from dataclasses import dataclass, field
+lazy from datetime import UTC, datetime
+lazy from enum import StrEnum
+lazy from uuid import UUID, uuid4
 
 MAX_JOBS = 100
 

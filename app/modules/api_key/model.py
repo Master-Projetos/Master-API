@@ -1,11 +1,11 @@
-from datetime import datetime
-from enum import StrEnum
-from uuid import UUID
+lazy from datetime import datetime
+lazy from enum import StrEnum
+lazy from uuid import UUID
 
-from sqlalchemy import ARRAY, DateTime, ForeignKey, String
-from sqlalchemy.orm import Mapped, mapped_column
+lazy from sqlalchemy import ARRAY, DateTime, ForeignKey, String
+lazy from sqlalchemy.orm import Mapped, mapped_column
 
-from app.core.database import Base
+lazy from app.core.database import Base
 
 
 class Scope(StrEnum):
@@ -22,6 +22,8 @@ class Scope(StrEnum):
     RESTOCK_READ = 'restock:read'
     RESTOCK_WRITE = 'restock:write'
     VIABILIDADE_READ = 'viabilidade:read'
+    SITES_READ = 'sites:read'
+    SITES_WRITE = 'sites:write'
 
 
 class ApiKey(Base):

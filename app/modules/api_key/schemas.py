@@ -1,9 +1,9 @@
-from datetime import datetime
-from uuid import UUID
+lazy from datetime import datetime
+lazy from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field
+lazy from pydantic import BaseModel, ConfigDict, Field
 
-from app.modules.api_key.model import Scope
+lazy from app.modules.api_key.model import Scope
 
 
 class ApiKeyCreate(BaseModel):

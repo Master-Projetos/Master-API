@@ -11,6 +11,7 @@ lazy from app.modules.poles.licensed_poles.router import (
 lazy from app.modules.poles.projects.router import projects_router
 lazy from app.modules.restock_schedules.router import restock_router
 lazy from app.modules.stock.router import stock_router
+lazy from app.modules.sites.router import site_router
 
 v2_router = APIRouter()
 
@@ -32,4 +33,7 @@ v2_router.include_router(b2b_router, prefix='/b2b', tags=['b2b'])
 v2_router.include_router(stock_router, prefix='/stock', tags=['stock'])
 v2_router.include_router(
     materials_router, prefix='/stock/materials', tags=['materials']
+)
+v2_router.include_router(
+    site_router, prefix='/sites', tags=['sites']
 )

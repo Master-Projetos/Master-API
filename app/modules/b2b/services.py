@@ -1,11 +1,11 @@
-from uuid import UUID
+lazy from uuid import UUID
 
-from fastapi import HTTPException
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
+lazy from fastapi import HTTPException
+lazy from sqlalchemy import select
+lazy from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.modules.b2b.model import B2bModel
-from app.modules.b2b.schemas import B2bCreate, B2bUpdate
+lazy from app.modules.b2b.model import B2bModel
+lazy from app.modules.b2b.schemas import B2bCreate, B2bUpdate
 
 
 async def fetch_b2b_report(session: AsyncSession) -> list[B2bModel]:

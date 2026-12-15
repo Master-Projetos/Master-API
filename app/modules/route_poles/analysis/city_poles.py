@@ -1,13 +1,13 @@
 """The poles inside each city, from every utility pole base."""
 
-from array import array
-from dataclasses import dataclass
+lazy from array import array
+lazy from dataclasses import dataclass
 
-from ..constants import BASE_MIN_SHARE
-from .city import City
-from .errors import AnalysisError
-from .geometry import LonLat
-from .pole_base import POLE_BASES, Box, local_bases, read_poles
+lazy from ..constants import BASE_MIN_SHARE
+lazy from .city import City
+lazy from .errors import AnalysisError
+lazy from .geometry import LonLat
+lazy from .pole_base import POLE_BASES, Box, local_bases, read_poles
 
 # Margin (degrees) around the cities when reading the pole tiles
 BBOX_MARGIN = 0.001

@@ -1,11 +1,11 @@
-import enum
-from uuid import UUID
+lazy import enum
+lazy from uuid import UUID
 
-from sqlalchemy import CheckConstraint, Enum, ForeignKey, UniqueConstraint
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+lazy from sqlalchemy import CheckConstraint, Enum, ForeignKey, UniqueConstraint
+lazy from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.core.database import Base
-from app.modules.stock.materials.model import Material
+lazy from app.core.database import Base
+lazy from app.modules.stock.materials.model import Material
 
 
 class Group(str, enum.Enum):

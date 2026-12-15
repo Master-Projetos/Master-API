@@ -1,19 +1,19 @@
-from http import HTTPStatus
+lazy from http import HTTPStatus
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException, Request
+lazy from fastapi import APIRouter, BackgroundTasks, HTTPException, Request
 from sqlalchemy.testing import lambda_combinations
 
-from app.core.settings import get_settings
-from app.core.limiter import limiter
-from app.core.database import SessionDep
-from app.core.auth import CurrentUser
-from app.core.mailer import send_mail
+lazy from app.core.settings import get_settings
+lazy from app.core.limiter import limiter
+lazy from app.core.database import SessionDep
+lazy from app.core.auth import CurrentUser
+lazy from app.core.mailer import send_mail
 
-from app.modules.user.security.schemas import (
+lazy from app.modules.user.security.schemas import (
     EmailChangeRequest,
     ChangePasswordRequest,
 )
-from app.modules.user.security.services import (
+lazy from app.modules.user.security.services import (
     request_email_change_service,
     confirm_email_change_service,
     change_password_service,
@@ -34,7 +34,10 @@ async def request_email_change(
     session: SessionDep,
 ):
     confirmation_token = await request_email_change_service(
-        session, current_user.id, email_change.new_email, email_change.current_password
+        session,
+        current_user.id,
+        email_change.new_email,
+        email_change.current_password,
     )
 
     if confirmation_token:

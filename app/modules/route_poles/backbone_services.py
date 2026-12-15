@@ -1,12 +1,12 @@
-from typing import NamedTuple
-from uuid import UUID
+lazy from typing import NamedTuple
+lazy from uuid import UUID
 
-from sqlalchemy import ColumnElement, Select, and_, delete, select
-from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import selectinload
+lazy from sqlalchemy import ColumnElement, Select, and_, delete, select
+lazy from sqlalchemy.ext.asyncio import AsyncSession
+lazy from sqlalchemy.orm import selectinload
 
-from app.modules.route_poles.analysis.kmz import KmzKind
-from app.modules.route_poles.model import (
+lazy from app.modules.route_poles.analysis.kmz import KmzKind
+lazy from app.modules.route_poles.model import (
     Backbone,
     BackboneCable,
     BackboneCableType,
@@ -15,7 +15,7 @@ from app.modules.route_poles.model import (
     kmz_kinds,
     ref_condition,
 )
-from app.modules.route_poles.schemas import BackboneData, BackboneSearch
+lazy from app.modules.route_poles.schemas import BackboneData, BackboneSearch
 
 
 class BackboneRow(NamedTuple):

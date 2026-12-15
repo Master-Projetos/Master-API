@@ -1,15 +1,15 @@
 """City boundary (IBGE), found by IBGE code, by name or by the routes."""
 
-import json
-import logging
-import unicodedata
-from collections.abc import Iterator
-from dataclasses import dataclass
+lazy import json
+lazy import logging
+lazy import unicodedata
+lazy from collections.abc import Iterator
+lazy from dataclasses import dataclass
 
-from ..constants import STATES
-from .errors import AnalysisError, SourceError
-from .geometry import LonLat
-from .http import fetch
+lazy from ..constants import STATES
+lazy from .errors import AnalysisError, SourceError
+lazy from .geometry import LonLat
+lazy from .http import fetch
 
 logger = logging.getLogger(__name__)
 

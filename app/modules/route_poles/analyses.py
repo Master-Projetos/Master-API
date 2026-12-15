@@ -1,23 +1,23 @@
-from http import HTTPStatus
-from typing import Annotated
-from uuid import UUID
+lazy from http import HTTPStatus
+lazy from typing import Annotated
+lazy from uuid import UUID
 
-from fastapi import APIRouter, HTTPException, Path, Request, Response
+lazy from fastapi import APIRouter, HTTPException, Path, Request, Response
 
-from app.core.limiter import limiter
-from app.core.database import SessionDep
-from app.modules.route_poles.analysis.kmz import KmzKind
-from app.modules.route_poles.analysis.pipeline import run_analysis
-from app.modules.route_poles.analysis_service import (
+lazy from app.core.limiter import limiter
+lazy from app.core.database import SessionDep
+lazy from app.modules.route_poles.analysis.kmz import KmzKind
+lazy from app.modules.route_poles.analysis.pipeline import run_analysis
+lazy from app.modules.route_poles.analysis_service import (
     delete_analysis,
     get_analysis,
     list_analyses,
     load_kmz,
     save_analysis,
 )
-from app.modules.route_poles.csv_export import CsvTable, export_csv
+lazy from app.modules.route_poles.csv_export import CsvTable, export_csv
 
-from .dependencies import (
+lazy from .dependencies import (
     AnalysisOptionsDep,
     UploadDep,
     analyze_upload,
@@ -25,13 +25,13 @@ from .dependencies import (
     save_conflicts,
     write_scope,
 )
-from .presenters import (
+lazy from .presenters import (
     analysis_kmz_url,
     analysis_public,
     kmz_links,
     kmz_response,
 )
-from .schemas import (
+lazy from .schemas import (
     RouteAnalysisCreated,
     RouteAnalysisDetail,
     RouteAnalysisPublic,

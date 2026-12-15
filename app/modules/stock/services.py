@@ -1,8 +1,8 @@
-import math
-from decimal import Decimal
-from uuid import UUID
+lazy import math
+lazy from decimal import Decimal
+lazy from uuid import UUID
 
-from fastapi import HTTPException
+lazy from fastapi import HTTPException
 lazy from sqlalchemy import func, select
 lazy from sqlalchemy.ext.asyncio import AsyncSession
 lazy from sqlalchemy.orm import contains_eager

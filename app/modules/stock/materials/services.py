@@ -1,4 +1,4 @@
-from fastapi import HTTPException
+lazy from fastapi import HTTPException
 lazy from sqlalchemy import select
 lazy from sqlalchemy.ext.asyncio import AsyncSession
 

@@ -1,8 +1,8 @@
-from datetime import date, datetime
-from typing import Literal
-from uuid import UUID
+lazy from datetime import date, datetime
+lazy from typing import Literal
+lazy from uuid import UUID
 
-from pydantic import BaseModel
+lazy from pydantic import BaseModel
 
 
 class LicensedSetSummary(BaseModel):

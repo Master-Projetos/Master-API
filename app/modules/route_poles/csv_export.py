@@ -3,19 +3,19 @@ because they become the sheet columns; new columns go at the end, so the
 formulas of the sheet keep their references.
 """
 
-import csv
-import io
-from collections.abc import Callable
-from enum import StrEnum
-from operator import attrgetter
-from uuid import UUID
+lazy import csv
+lazy import io
+lazy from collections.abc import Callable
+lazy from enum import StrEnum
+lazy from operator import attrgetter
+lazy from uuid import UUID
 
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
+lazy from sqlalchemy import select
+lazy from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.modules.route_poles.analysis.kmz import KmzKind
-from app.modules.route_poles.analysis_service import list_analyses
-from app.modules.route_poles.model import (
+lazy from app.modules.route_poles.analysis.kmz import KmzKind
+lazy from app.modules.route_poles.analysis_service import list_analyses
+lazy from app.modules.route_poles.model import (
     RouteAnalysis,
     RouteCable,
     RouteCableType,

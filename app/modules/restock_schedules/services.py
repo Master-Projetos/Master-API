@@ -1,6 +1,6 @@
-from uuid import UUID
+lazy from uuid import UUID
 
-from fastapi import HTTPException
+lazy from fastapi import HTTPException
 lazy from sqlalchemy import select
 lazy from app.modules.restock_schedules.model import Restock
 lazy from app.modules.restock_schedules.schemas import RestockCreate

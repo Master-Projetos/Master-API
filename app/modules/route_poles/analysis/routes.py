@@ -1,19 +1,19 @@
-import io
-import logging
-import re
-import xml.etree.ElementTree as ET
-import zipfile
-from collections import Counter
-from dataclasses import dataclass, field
+lazy import io
+lazy import logging
+lazy import re
+lazy import xml.etree.ElementTree as ET
+lazy import zipfile
+lazy from collections import Counter
+lazy from dataclasses import dataclass, field
 
-from ..constants import (
+lazy from ..constants import (
     CABLE_TYPE_PREFIXES,
     EXCLUDED_CABLE_PREFIXES,
     MAX_KML_BYTES,
     UNKNOWN_CABLE_TYPE,
 )
-from .errors import AnalysisError
-from .geometry import LonLat
+lazy from .errors import AnalysisError
+lazy from .geometry import LonLat
 
 logger = logging.getLogger(__name__)
 

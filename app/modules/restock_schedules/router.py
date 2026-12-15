@@ -1,5 +1,5 @@
-from typing import List
-from uuid import UUID
+lazy from typing import List
+lazy from uuid import UUID
 
 lazy from fastapi import APIRouter, Security
 

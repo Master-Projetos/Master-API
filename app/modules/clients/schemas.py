@@ -1,6 +1,6 @@
-from datetime import date
+lazy from datetime import date
 
-from pydantic import BaseModel
+lazy from pydantic import BaseModel
 
 
 class Revenue(BaseModel):

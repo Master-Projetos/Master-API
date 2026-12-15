@@ -1,8 +1,8 @@
-import gzip
-import os
-import ssl
-import urllib.request
-from pathlib import Path
+lazy import gzip
+lazy import os
+lazy import ssl
+lazy import urllib.request
+lazy from pathlib import Path
 
 USER_AGENT = 'Master-API'
 GZIP_MAGIC = b'\x1f\x8b'

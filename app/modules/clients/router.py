@@ -1,5 +1,5 @@
-from datetime import date
-from typing import List
+lazy from datetime import date
+lazy from typing import List
 
 lazy from fastapi import APIRouter, Security
 

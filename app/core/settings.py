@@ -1,6 +1,6 @@
-from functools import lru_cache
+lazy from functools import lru_cache
 
-from pydantic_settings import BaseSettings, SettingsConfigDict
+lazy from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):

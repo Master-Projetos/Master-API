@@ -1,18 +1,18 @@
-import logging
-from http import HTTPStatus
+lazy import logging
+lazy from http import HTTPStatus
 from time import time
-from typing import Annotated
+lazy from typing import Annotated
 
-import redis.asyncio as redis
+lazy import redis.asyncio as redis
 
-from fastapi import APIRouter, Depends, HTTPException, Request
-from fastapi.security import OAuth2PasswordRequestForm
-from slowapi.util import get_remote_address
+lazy from fastapi import APIRouter, Depends, HTTPException, Request
+lazy from fastapi.security import OAuth2PasswordRequestForm
+lazy from slowapi.util import get_remote_address
 
-from app.core.settings import get_settings
-from app.core.limiter import limiter
-from app.core.database import SessionDep
-from app.core.auth import (
+lazy from app.core.settings import get_settings
+lazy from app.core.limiter import limiter
+lazy from app.core.database import SessionDep
+lazy from app.core.auth import (
     authenticate_user_service,
     create_access_token,
 )
