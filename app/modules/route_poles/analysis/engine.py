@@ -15,7 +15,13 @@ lazy from dataclasses import dataclass, field
 lazy from enum import StrEnum
 
 lazy from ..constants import DUPLICATE_M, NO_POLE_M, PARALLEL_COS, PARALLEL_M
-lazy from .geometry import XY, Grid, LocalProjection, segment_distance, vincenty
+lazy from .geometry import (
+    XY,
+    Grid,
+    LocalProjection,
+    segment_distance,
+    vincenty,
+)
 lazy from .routes import Cable
 
 # Poles this far from a cable are mostly across the street: their density

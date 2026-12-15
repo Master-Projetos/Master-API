@@ -6,7 +6,14 @@ lazy from http import HTTPStatus
 lazy from pathlib import PurePath
 lazy from typing import Annotated
 
-lazy from fastapi import Depends, File, Form, HTTPException, Security, UploadFile
+lazy from fastapi import (
+    Depends,
+    File,
+    Form,
+    HTTPException,
+    Security,
+    UploadFile,
+)
 lazy from fastapi.concurrency import run_in_threadpool
 lazy from fastapi.exceptions import RequestValidationError
 lazy from pydantic import BaseModel, ValidationError
@@ -15,12 +22,18 @@ lazy from sqlalchemy.ext.asyncio import AsyncSession
 
 lazy from app.core.api_key import require_scope
 lazy from app.modules.api_key.model import Scope
-lazy from app.modules.route_poles.analysis.errors import AnalysisError, SourceError
+lazy from app.modules.route_poles.analysis.errors import (
+    AnalysisError,
+    SourceError,
+)
 lazy from app.modules.route_poles.constants import (
     DEFAULT_RADIUS_M,
     MAX_UPLOAD_BYTES,
 )
-lazy from app.modules.route_poles.schemas import AnalysisOptions, RouteUploadOptions
+lazy from app.modules.route_poles.schemas import (
+    AnalysisOptions,
+    RouteUploadOptions,
+)
 
 logger = logging.getLogger(__name__)
 

@@ -34,6 +34,4 @@ v2_router.include_router(stock_router, prefix='/stock', tags=['stock'])
 v2_router.include_router(
     materials_router, prefix='/stock/materials', tags=['materials']
 )
-v2_router.include_router(
-    site_router, prefix='/sites', tags=['sites']
-)
+v2_router.include_router(site_router, prefix='/sites', tags=['sites'])

@@ -10,7 +10,10 @@ lazy from app.modules.route_poles.analysis_service import AnalysisRow
 lazy from app.modules.route_poles.backbone_services import BackboneRow
 lazy from app.modules.route_poles.constants import DISPLACED_POLE_M
 lazy from app.modules.route_poles.jobs import BackboneJob
-lazy from app.modules.route_poles.licensed_services import CityResult, SetResult
+lazy from app.modules.route_poles.licensed_services import (
+    CityResult,
+    SetResult,
+)
 lazy from app.modules.route_poles.model import LicensedSet, StoredKmz
 
 lazy from .backbone_schemas import (

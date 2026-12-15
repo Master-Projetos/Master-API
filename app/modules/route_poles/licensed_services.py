@@ -17,7 +17,10 @@ lazy from app.modules.route_poles.analysis.licensing import (
     poles_near,
 )
 lazy from app.modules.route_poles.analysis.routes import Marker, read_markers
-lazy from app.modules.route_poles.constants import LICENSED_CABLE_M, SAME_POLE_M
+lazy from app.modules.route_poles.constants import (
+    LICENSED_CABLE_M,
+    SAME_POLE_M,
+)
 lazy from app.modules.route_poles.model import (
     Backbone,
     BackboneCity,

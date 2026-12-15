@@ -20,9 +20,16 @@ lazy from app.modules.route_poles.backbone_services import (
     save_backbone,
 )
 lazy from app.modules.route_poles.jobs import BackboneJob, create_job, get_job
-lazy from app.modules.route_poles.schemas import AnalysisOptions, BackboneSearch
+lazy from app.modules.route_poles.schemas import (
+    AnalysisOptions,
+    BackboneSearch,
+)
 
-lazy from .backbone_schemas import BackboneDetail, BackboneJobPublic, BackbonePublic
+lazy from .backbone_schemas import (
+    BackboneDetail,
+    BackboneJobPublic,
+    BackbonePublic,
+)
 lazy from .dependencies import (
     BackboneOptionsDep,
     Upload,

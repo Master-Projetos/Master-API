@@ -1,7 +1,6 @@
 lazy from fastapi import Request
 lazy from fastapi.responses import JSONResponse
 lazy from slowapi import Limiter
-from slowapi.errors import RateLimitExceeded
 lazy from slowapi.util import get_remote_address
 
 

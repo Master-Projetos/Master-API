@@ -11,9 +11,7 @@ lazy from app.modules.sites.model import SiteModel, ServiceType, SiteType
 lazy from app.modules.sites.schemas import SiteCreate, SitePatch
 
 
-async def get_site(
-    db: AsyncSession, site_id: UUID
-) -> SiteModel:
+async def get_site(db: AsyncSession, site_id: UUID) -> SiteModel:
     result = await db.get(SiteModel, site_id)
 
     if result is None:
