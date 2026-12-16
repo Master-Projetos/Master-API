@@ -15,7 +15,6 @@ class Scope(StrEnum):
     B2B_WRITE = 'b2b:write'
     GEOGRID_READ = 'geogrid:read'
     GEOGRID_WRITE = 'geogrid:write'
-    SWAP_READ = 'swap:read'
     POLES_READ = 'poles:read'
     ROUTE_POLES_READ = 'route_poles:read'
     ROUTE_POLES_WRITE = 'route_poles:write'

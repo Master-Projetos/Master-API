@@ -68,7 +68,7 @@ async def list_sites(
     response_model=schemas.SiteGet,
     dependencies=[Security(require_scope(Scope.SITES_WRITE))],
 )
-@limiter.limit('20/minute')
+@limiter.limit('200/minute')
 async def create_site(
     request: Request,
     session: SessionDep,

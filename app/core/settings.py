@@ -22,7 +22,6 @@ class Settings(BaseSettings):
     DATABASE_URL: str
     REDIS_URL: str = 'redis://localhost:6379'
 
-    SWAP_V5_SHEET_URL: str
     VIABILIDADE_SHEET_URL: str
     ATENDENTES_SHEET_URL: str = ''
 
